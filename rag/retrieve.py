@@ -143,15 +143,28 @@ def search(kb, key, question, retriever="vector", reranker="none", k=8, pool=20,
     """returns the top k hits. each hit has rank plus vec_rank / bm25_rank / fused_rank so the ui can show who moved what"""
     tm = tm or Timing()
     pool = max(pool, k)
+    fused = retriever in ("hybrid", "graph", "visual")   # graph and visual add a third ranked list to hybrid
     with tm.stage("vector search"):
-        vec = vector_search(kb, key, question, pool, tm) if retriever in ("vector", "hybrid") else []
+        vec = vector_search(kb, key, question, pool, tm) if retriever == "vector" or fused else []
     with tm.stage("bm25 search"):
-        kw = bm25_search(kb, key, question, pool) if retriever in ("bm25", "hybrid") else []
+        kw = bm25_search(kb, key, question, pool) if retriever == "bm25" or fused else []
+    extra = []
+    if retriever == "graph":
+        from .graph import search as graph_search
+        with tm.stage("graph search"):
+            extra = graph_search(kb, key, question, pool, provider)
+    elif retriever == "visual":
+        from .visual import search as visual_search
+        with tm.stage("visual search (colpali)"):
+            extra = visual_search(kb, key, question, pool)
     vrank = {h["id"]: r for r, h in enumerate(vec, start=1)}
     brank = {h["id"]: r for r, h in enumerate(kw, start=1)}
-    cands = rrf([vec, kw]) if retriever == "hybrid" else (vec if retriever == "vector" else kw)
+    xrank = {h["id"]: r for r, h in enumerate(extra, start=1)}
+    cands = rrf([vec, kw] + ([extra] if extra else [])) if fused else (vec if retriever == "vector" else kw)
     for r, h in enumerate(cands, start=1):
         h["vec_rank"], h["bm25_rank"], h["fused_rank"] = vrank.get(h["id"]), brank.get(h["id"]), r
+        if retriever in ("graph", "visual"):
+            h[f"{retriever}_rank"] = xrank.get(h["id"])
     with tm.stage(f"rerank ({reranker})"):
         if reranker == "cross" and cands:
             cands = cross_rerank(question, cands)
@@ -163,7 +176,7 @@ def search(kb, key, question, retriever="vector", reranker="none", k=8, pool=20,
         h["moved"] = h["fused_rank"] - r if reranker != "none" else 0
         # one 0..1 score to show: whatever ordered it last
         h["score"] = h.get("rerank_score") if reranker != "none" else (h.get("vec_score") if retriever == "vector" else h.get("bm25_score") if retriever == "bm25" else None)
-        if h["score"] is None and retriever == "hybrid":
-            h["score"] = round(h["rrf"] / (2 / (RRF_K + 1)), 4)
+        if h["score"] is None and fused:
+            h["score"] = round(h["rrf"] / ((3 if extra else 2) / (RRF_K + 1)), 4)
         h.setdefault("distance", None)
     return out

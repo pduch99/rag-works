@@ -7,6 +7,8 @@
 #   python cli.py eval metrostate layout --embedder bge --retriever hybrid --reranker cross --split dev
 #   python cli.py ladder testbed fp7 --split dev                   builds what it needs + runs the whole fp7 experiment
 #   python cli.py ladder testbed fp8 --index layout.bge.structured.ctx --split dev
+#   python cli.py graph metrostate layout --contextual --provider ollama    builds the graphrag entity graph
+#   python cli.py visual metrostate layout --contextual    builds the colpali image index (needs requirements-visual.txt)
 #   python cli.py bench metrostate layout --contextual --retriever hybrid --reranker cross   times our code only, no api calls
 #   python cli.py ladder testbed fp9 --index layout.bge.structured.ctx --retriever hybrid --reranker cross --split dev
 import argparse
@@ -48,7 +50,7 @@ sub = p.add_subparsers(dest="cmd", required=True)
 sub.add_parser("kbs")
 sp = sub.add_parser("ping")
 sp.add_argument("--provider", default=DEFAULT_PROVIDER, choices=list(PROVIDERS))
-for name in ("index", "ask", "eval", "ladder", "bench"):
+for name in ("index", "ask", "eval", "ladder", "bench", "graph", "visual"):
     s = sub.add_parser(name)
     s.add_argument("kb")
     if name == "ladder":
@@ -72,6 +74,7 @@ for name in ("index", "ask", "eval", "ladder", "bench"):
     s.add_argument("--check", default="none", choices=list(CHECKS))
     s.add_argument("--no-labels", action="store_true", help="don't add text-layer label positions to visual evidence")
     s.add_argument("--spatial", action="store_true", help="add directions between the places the question names, computed from label positions (fp10)")
+    s.add_argument("--agent", action="store_true", help="agentic: the model decides extra searches / tool calls before answering (fp11)")
     s.add_argument("--workers", type=int, default=None, help="questions answered at once during evals")
     s.add_argument("--no-judge", action="store_true")
     s.add_argument("--split", default="all", choices=["all", "dev", "test"])
@@ -111,7 +114,7 @@ if a.cmd == "kbs":
             print(f"  {key:32} {st['chunks']} chunks, built {st['built']}{' (STALE, rebuild)' if st['stale'] else ''}")
     raise SystemExit
 q = {"retriever": a.retriever, "reranker": a.reranker, "k": a.k, "pool": a.pool, "max_images": a.max_images, "max_text": a.max_text,
-     "with_page": a.with_page, "check": a.check, "labels": not a.no_labels, "spatial": a.spatial}
+     "with_page": a.with_page, "check": a.check, "labels": not a.no_labels, "spatial": a.spatial, "agent": a.agent}
 if a.cmd == "ladder":
     for step, cfg, qx in LADDERS[a.ladder]:
         key = ix_key(*cfg) if cfg else (a.index or ix_key("layout", a.embedder, a.style, a.contextual))
@@ -123,6 +126,14 @@ if a.cmd == "ladder":
 key = ix_key(a.chunker, a.embedder, a.style, a.contextual)
 if a.cmd == "index":
     index.build(a.kb, a.chunker, a.provider, a.embedder, a.style, a.contextual)
+elif a.cmd == "graph":   # graphrag: entities + relations, one text-model call per text chunk (cached)
+    from rag import graph
+    ensure(a.kb, key, a.provider)
+    graph.build(a.kb, key, a.provider)
+elif a.cmd == "visual":   # colpali-style image index. needs requirements-visual.txt
+    from rag import visual
+    ensure(a.kb, key, a.provider)
+    visual.build(a.kb, key)
 elif a.cmd == "ask":
     ensure(a.kb, key, a.provider)
     r = ask(a.kb, key, a.question, a.provider, q)
@@ -132,6 +143,10 @@ elif a.cmd == "ask":
         print(f"  {'>' if h['sent'] else ' '} {h['rank']}. {h['doc']} p{h['page']} {h['kind']} {h.get('label', '')} score {h['score']}"
               f" (vec {h.get('vec_rank')}, bm25 {h.get('bm25_rank')}){mv}")
     print("  (> = sent to the model)")
+    for st in r["check"].get("agent") or []:
+        print(f"  agent: {st['tool']} {st['args']} -> {st['found']}")
+    if r.get("spatial"):
+        print("\n" + r["spatial"])
     print(f"\nanswer: {r['answer']}\nwhy: {r['why']}")
     c = r["check"]
     if c["mode"] != "none":

@@ -9,8 +9,8 @@ STAGES = [
      ["style"]),
     ("embed", "embed", "text to vectors. which model, and whether each chunk gets a line of page context first",
      ["embedder", "contextual"]),
-    ("retrieve", "retrieve", "find candidates: by meaning (vector), by exact words (bm25), or both fused",
-     ["retriever"]),
+    ("retrieve", "retrieve", "find candidates: by meaning (vector), exact words (bm25), both fused, plus an entity graph or the images themselves. or let an agent search several times",
+     ["retriever", "agent"]),
     ("rerank", "rerank", "reorder the candidates with a model that reads question and chunk together",
      ["reranker"]),
     ("evidence", "build evidence", "pick what the model sees and add facts code can work out: label positions, directions",
@@ -103,27 +103,27 @@ CATALOG = [
      "when": "with a strong checker model, or when you need a claim-by-claim audit trail",
      "config": {"chunker": "layout", "embedder": "bge", "style": "structured", "contextual": True, "retriever": "hybrid", "reranker": "cross", "labels": True, "spatial": False, "check": "full"},
      "measured": ("fp8 hybrid + rerank", "fp9 labels + self-check"), "fp": "fp9"},
-    {"id": "visual", "name": "Visual document retrieval (ColPali)", "group": "architecture", "stages": ["ingest", "describe", "embed", "retrieve"], "status": "described",
+    {"id": "visual", "name": "Visual document retrieval (ColPali)", "group": "architecture", "stages": ["embed", "retrieve"], "status": "implemented",
      "problem": "describing images in text loses detail before search even starts",
-     "how": "embed page images directly with a vision-language retriever (many vectors per page), search pages by image, no text extraction",
-     "cost": "needs a gpu to index, bigger index (many vectors per page)",
-     "fails": "returns whole pages, not exact regions. weaker on exact codes and numbers",
-     "when": "scanned or image-heavy corpora with no usable text layer",
-     "config": None, "measured": None, "fp": "future work (byaldi / colpali-engine)"},
-    {"id": "graph", "name": "GraphRAG", "group": "architecture", "stages": ["ingest", "retrieve"], "status": "described",
-     "problem": "questions about relationships across many documents ('which offices connect to...')",
-     "how": "a model extracts entities and relations into a graph, questions are answered by walking the graph and community summaries",
-     "cost": "many model calls to build the graph, slow to update",
-     "fails": "extraction errors become graph errors, overkill for single-fact lookups",
-     "when": "large connected corpora: org charts, case files, research literature",
-     "config": None, "measured": None, "fp": "future work"},
-    {"id": "agentic", "name": "Agentic RAG", "group": "architecture", "stages": ["retrieve", "evidence", "generate"], "status": "described",
-     "problem": "one search isn't enough for multi-step questions",
-     "how": "a model plans, picks tools (search, calculator, the spatial helper), searches several times and decides when it has enough",
-     "cost": "many calls per question, latency is unpredictable",
-     "fails": "loops, wanders off, hard to evaluate because every run takes a different path",
-     "when": "multi-hop questions, when tools exist and latency doesn't matter much",
-     "config": None, "measured": None, "fp": "future work. corrective rag's retry is a one-step version"},
+     "how": "a vision-language retriever embeds each image crop as many patch vectors. the question is matched against them with late interaction (maxsim) and fused with hybrid search",
+     "cost": "a ~256m model on gpu or cpu, a one-time image index, no model calls per question. needs torch (requirements-visual.txt)",
+     "fails": "finds the right picture but adds no words: the answer model still has to read the map. weaker on exact codes and numbers",
+     "when": "scanned or image-heavy documents with little or no text layer, slides, charts, forms",
+     "config": {"chunker": "layout", "embedder": "bge", "style": "structured", "contextual": True, "reranker": "cross", "retriever": "visual", "labels": True, "spatial": False, "check": "none"}, "measured": None, "fp": "fp11"},
+    {"id": "graph", "name": "GraphRAG", "group": "architecture", "stages": ["ingest", "retrieve", "evidence"], "status": "implemented",
+     "problem": "facts spread over several chunks, or questions about how things relate",
+     "how": "at build time a model pulls entities and relations out of every text chunk, and map labels become nodes with direction edges. a question's named entities are found, one hop is walked, the linked chunks are fused into the search and the relations go to the model as facts (local search)",
+     "cost": "1 text-model call per text chunk to build (cached), then about 1 ms per question and no extra calls",
+     "fails": "extraction mistakes become graph mistakes, entity names have to match the question's words. community summaries are left out: they pay off on corpora far bigger than this one",
+     "when": "connected corpora: policies that reference each other, org charts, case files, campuses",
+     "config": {"chunker": "layout", "embedder": "bge", "style": "structured", "contextual": True, "reranker": "cross", "retriever": "graph", "labels": True, "spatial": False, "check": "none"}, "measured": None, "fp": "fp11"},
+    {"id": "agentic", "name": "Agentic RAG", "group": "architecture", "stages": ["retrieve", "evidence", "generate"], "status": "implemented",
+     "problem": "one search isn't enough for multi-step questions (a route, two facts from two places)",
+     "how": "after the first search the model reads short notes on what came back and picks a tool: search again with its own query, get the direction between two map places, or answer. up to 3 steps, all in the trace",
+     "cost": "1-3 extra text-model calls per question, latency varies with the path it takes",
+     "fails": "a small model can search for the wrong thing or stop too early, and every run can take a different path",
+     "when": "multi-hop questions where the first search can't know what the second needs",
+     "config": {"chunker": "layout", "embedder": "bge", "style": "structured", "contextual": True, "reranker": "cross", "retriever": "hybrid", "labels": True, "spatial": False, "check": "none", "agent": True}, "measured": None, "fp": "fp11"},
 ]
 
 
@@ -158,6 +158,12 @@ def classify(cfg):
         on.append("corrective")
     if cfg.get("check") in ("verify", "full", "auto"):
         on.append("verify")
+    if cfg.get("retriever") == "visual":
+        on.append("visual")
+    if cfg.get("retriever") == "graph":
+        on.append("graph")
+    if cfg.get("agent"):
+        on.append("agentic")
     return on or ["naive"]
 
 
@@ -167,6 +173,16 @@ def story_runs(runs, provider):
     for r in runs:   # newest first
         n = r.get("note", "")
         if r.get("provider") == provider and n.startswith("story: ") and n[7:] not in out:
+            out[n[7:]] = r
+    return out
+
+
+def type_runs(runs, provider):
+    """latest story.py --all-types run per catalog type for one provider: {type id: run}"""
+    out = {}
+    for r in runs:
+        n = r.get("note", "")
+        if r.get("provider") == provider and n.startswith("types: ") and n[7:] not in out:
             out[n[7:]] = r
     return out
 

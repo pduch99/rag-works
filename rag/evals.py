@@ -208,7 +208,7 @@ def run(kb, key, provider, q=None, use_judge=True, only=None, split="all", progr
            "at": time.strftime("%Y-%m-%d %H:%M"), "wall_seconds": round(time.time() - t0, 1), "items": items}
     out["summary"] = summarize(items)
     chk = f"__{q['check']}" if q.get("check", "none") != "none" else ""
-    lab = ("" if q.get("labels", True) else "__nolabels") + ("__spatial" if q.get("spatial") else "")
+    lab = ("" if q.get("labels", True) else "__nolabels") + ("__spatial" if q.get("spatial") else "") + ("__agent" if q.get("agent") else "")
     name = f"{time.strftime('%Y%m%d-%H%M%S')}__{key}__{q['retriever']}-{q['reranker']}{chk}{lab}__{provider}{'__page' if q['with_page'] else ''}.json"
     save(kb, name, out)
     out["file"] = name
@@ -306,7 +306,7 @@ def label(r):
     """short name for a run, used in charts"""
     s = r["settings"]
     return (f"{r['index']} · {s['retriever']}" + (f"+{s['reranker']}" if s["reranker"] != "none" else "")
-            + (f" · check {s['check']}" if s.get("check", "none") != "none" else "") + ("" if s.get("labels", True) else " · no labels") + (" · spatial" if s.get("spatial") else "")
+            + (f" · check {s['check']}" if s.get("check", "none") != "none" else "") + ("" if s.get("labels", True) else " · no labels") + (" · spatial" if s.get("spatial") else "") + (" · agent" if s.get("agent") else "")
             + (" · +page" if s["with_page"] else "") + f" · {r['provider']}")
 
 

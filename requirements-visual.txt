@@ -1,0 +1,6 @@
+# optional: only for the visual document retrieval type (colpali style). big install (~2-3 gb with cuda)
+# nvidia gpu, install torch for cuda first:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# then:  pip install -r requirements-visual.txt
+torch
+torchvision
+colpali-engine>=0.3.18

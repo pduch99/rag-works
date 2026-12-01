@@ -1,0 +1,4040 @@
+{
+ "3afe50b9ea8cc0d7": {
+  "entities": [
+   [
+    "Fall 2026",
+    "term"
+   ],
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Academic calendar",
+    "program"
+   ],
+   [
+    "2026\u20132027 Religious Observance Calendar",
+    "program"
+   ],
+   [
+    "Spring 2026",
+    "term"
+   ],
+   [
+    "Summer 2026",
+    "term"
+   ],
+   [
+    "Spring 2027",
+    "term"
+   ],
+   [
+    "Fall 2026",
+    "term"
+   ],
+   [
+    "Library OneSearch",
+    "program"
+   ],
+   [
+    "Course Catalog",
+    "program"
+   ],
+   [
+    "Faculty and staff directory",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "Academic calendar",
+    "begins on",
+    "Fall 2026"
+   ],
+   [
+    "Fall 2026",
+    "is part of",
+    "2026\u20132027 Religious Observance Calendar"
+   ],
+   [
+    "Fall 2026",
+    "is listed under",
+    "Metro State University"
+   ],
+   [
+    "Academic calendar",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Library OneSearch",
+    "is part of",
+    "Metro State University"
+   ],
+   [
+    "Course Catalog",
+    "is part of",
+    "Metro State University"
+   ],
+   [
+    "Faculty and staff directory",
+    "is part of",
+    "Metro State University"
+   ]
+  ]
+ },
+ "dc357c33ca769b12": {
+  "entities": [
+   [
+    "Fall 2026",
+    "term"
+   ],
+   [
+    "eServices",
+    "office"
+   ],
+   [
+    "North Star Promise",
+    "program"
+   ],
+   [
+    "FAFSA",
+    "program"
+   ],
+   [
+    "MN Dream Act",
+    "program"
+   ],
+   [
+    "March 1, 2026",
+    "date"
+   ],
+   [
+    "March 23, 2026",
+    "date"
+   ],
+   [
+    "June 1, 2026",
+    "date"
+   ],
+   [
+    "Metro State University",
+    "place"
+   ]
+  ],
+  "relations": [
+   [
+    "Fall 2026",
+    "begins on",
+    "March 23, 2026"
+   ],
+   [
+    "Fall 2026",
+    "deadline is",
+    "March 1, 2026"
+   ],
+   [
+    "Fall 2026",
+    "deadline is",
+    "June 1, 2026"
+   ],
+   [
+    "Fall 2026",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "March 1, 2026",
+    "deadline is",
+    "Fall 2026 early priority undergraduate application deadline"
+   ],
+   [
+    "March 23, 2026",
+    "deadline is",
+    "Fall 2026 registration begins in eServices"
+   ],
+   [
+    "June 1, 2026",
+    "deadline is",
+    "FAFSA or MN Dream Act application due to be considered for North Star Promise for 2026-2027 academic year"
+   ],
+   [
+    "eServices",
+    "connects to",
+    "Fall 2026 registration"
+   ],
+   [
+    "North Star Promise",
+    "connects to",
+    "June 1, 2026"
+   ]
+  ]
+ },
+ "c60754934d246e62": {
+  "entities": [
+   [
+    "Fall 2026",
+    "term"
+   ],
+   [
+    "eServices",
+    "office"
+   ],
+   [
+    "bookstore credit program",
+    "program"
+   ],
+   [
+    "Fall 2026 final undergraduate application deadline",
+    "deadline"
+   ],
+   [
+    "Fall 2026 tuition payment deadline",
+    "deadline"
+   ],
+   [
+    "Fall 2026 first session and full session courses low enrollment cancellation",
+    "event"
+   ],
+   [
+    "Fall 2026 faculty duty days",
+    "event"
+   ],
+   [
+    "Monday, June 8, 2026",
+    "date"
+   ],
+   [
+    "Monday, July 20, 2026",
+    "date"
+   ],
+   [
+    "Saturday, August 1, 2026",
+    "date"
+   ],
+   [
+    "Monday, August 3, 2026",
+    "date"
+   ],
+   [
+    "Wednesday, August 12, 2026",
+    "date"
+   ],
+   [
+    "Monday, August 17, 2026",
+    "date"
+   ],
+   [
+    "visiting students",
+    "people's roles"
+   ]
+  ],
+  "relations": [
+   [
+    "Monday, June 8, 2026",
+    "begins on",
+    "Fall 2026 OPEN (visiting students) registration"
+   ],
+   [
+    "Monday, July 20, 2026",
+    "begins on",
+    "bookstore credit program"
+   ],
+   [
+    "Saturday, August 1, 2026",
+    "deadline is",
+    "Fall 2026 final undergraduate application deadline"
+   ],
+   [
+    "Monday, August 3, 2026",
+    "deadline is",
+    "Fall 2026 tuition payment deadline"
+   ],
+   [
+    "Wednesday, August 12, 2026",
+    "event is",
+    "Fall 2026 first session and full session courses low enrollment cancellation"
+   ],
+   [
+    "Monday, August 17, 2026",
+    "event is",
+    "Fall 2026 faculty duty days"
+   ],
+   [
+    "Fall 2026 OPEN (visiting students) registration",
+    "located in",
+    "eServices"
+   ]
+  ]
+ },
+ "a514d26357c4a09e": {
+  "entities": [
+   [
+    "Fall 2026",
+    "term"
+   ],
+   [
+    "August 19, 2026",
+    "date"
+   ],
+   [
+    "August 22, 2026",
+    "date"
+   ],
+   [
+    "August 28, 2026",
+    "date"
+   ],
+   [
+    "September 1, 2026",
+    "date"
+   ],
+   [
+    "Fall 2026 wait list",
+    "program"
+   ],
+   [
+    "Fall 2026 first session and full session courses",
+    "program"
+   ],
+   [
+    "Fall 2026 Graduation Requirements Workshop (GRW)",
+    "program"
+   ],
+   [
+    "Fall 2026 bookstore credit program",
+    "program"
+   ],
+   [
+    "11:59 AM (Noon)",
+    "deadline"
+   ],
+   [
+    "Fall 2026 first session and full session courses last date to drop with a refund",
+    "deadline"
+   ],
+   [
+    "Fall 2026 Graduation Requirements Workshop (GRW) registration",
+    "deadline"
+   ],
+   [
+    "Fall 2026 bookstore credit program ends",
+    "deadline"
+   ]
+  ],
+  "relations": [
+   [
+    "Fall 2026 wait list",
+    "deadline is",
+    "August 19, 2026"
+   ],
+   [
+    "Fall 2026 first session and full session courses",
+    "begins on",
+    "August 22, 2026"
+   ],
+   [
+    "Fall 2026 first session and full session courses last date to drop with a refund",
+    "deadline is",
+    "August 28, 2026"
+   ],
+   [
+    "Fall 2026 Graduation Requirements Workshop (GRW) registration",
+    "deadline is",
+    "August 28, 2026"
+   ],
+   [
+    "Fall 2026 bookstore credit program",
+    "ends on",
+    "September 1, 2026"
+   ]
+  ]
+ },
+ "79b81c446fe03c1f": {
+  "entities": [
+   [
+    "Labor Day holiday",
+    "event"
+   ],
+   [
+    "Fall 2026 financial aid disbursement",
+    "event"
+   ],
+   [
+    "Fall 2026 second session courses low enrollment cancellation",
+    "event"
+   ],
+   [
+    "Indigenous People\u2019s Day",
+    "event"
+   ],
+   [
+    "September 5, 2026",
+    "date"
+   ],
+   [
+    "September 6, 2026",
+    "date"
+   ],
+   [
+    "September 7, 2026",
+    "date"
+   ],
+   [
+    "September 11, 2026",
+    "date"
+   ],
+   [
+    "October 5, 2026",
+    "date"
+   ],
+   [
+    "October 12, 2026",
+    "date"
+   ],
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Fall 2026",
+    "term"
+   ],
+   [
+    "financial aid disbursement",
+    "program"
+   ],
+   [
+    "second session courses",
+    "program"
+   ],
+   [
+    "low enrollment cancellation",
+    "program"
+   ],
+   [
+    "classes held",
+    "event"
+   ],
+   [
+    "buildings closed",
+    "event"
+   ],
+   [
+    "buildings open",
+    "event"
+   ]
+  ],
+  "relations": [
+   [
+    "Labor Day holiday",
+    "begins on",
+    "September 5, 2026"
+   ],
+   [
+    "Labor Day holiday",
+    "begins on",
+    "September 6, 2026"
+   ],
+   [
+    "Labor Day holiday",
+    "begins on",
+    "September 7, 2026"
+   ],
+   [
+    "Fall 2026 financial aid disbursement",
+    "begins on",
+    "September 11, 2026"
+   ],
+   [
+    "Fall 2026 second session courses low enrollment cancellation",
+    "begins on",
+    "October 5, 2026"
+   ],
+   [
+    "Indigenous People\u2019s Day",
+    "begins on",
+    "October 12, 2026"
+   ],
+   [
+    "Fall 2026 financial aid disbursement",
+    "deadline is",
+    "September 11, 2026"
+   ],
+   [
+    "Fall 2026 second session courses low enrollment cancellation",
+    "deadline is",
+    "October 5, 2026"
+   ],
+   [
+    "Indigenous People\u2019s Day",
+    "deadline is",
+    "October 12, 2026"
+   ],
+   [
+    "Labor Day holiday",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Fall 2026",
+    "connects to",
+    "Labor Day holiday"
+   ],
+   [
+    "Fall 2026",
+    "connects to",
+    "Fall 2026 financial aid disbursement"
+   ],
+   [
+    "Fall 2026",
+    "connects to",
+    "Fall 2026 second session courses low enrollment cancellation"
+   ],
+   [
+    "Fall 2026",
+    "connects to",
+    "Indigenous People\u2019s Day"
+   ]
+  ]
+ },
+ "452f49c161806a50": {
+  "entities": [
+   [
+    "Fall 2026",
+    "term"
+   ],
+   [
+    "October 12, 2026",
+    "date"
+   ],
+   [
+    "October 14, 2026",
+    "date"
+   ],
+   [
+    "October 20, 2026",
+    "date"
+   ],
+   [
+    "October 30, 2026",
+    "date"
+   ],
+   [
+    "November 11, 2026",
+    "date"
+   ],
+   [
+    "November 25, 2026",
+    "date"
+   ],
+   [
+    "first session courses",
+    "program"
+   ],
+   [
+    "second session courses",
+    "program"
+   ],
+   [
+    "alternative learning strategies",
+    "program"
+   ],
+   [
+    "Veterans Day",
+    "event"
+   ],
+   [
+    "Thanksgiving holiday",
+    "event"
+   ],
+   [
+    "Buildings Closed",
+    "event"
+   ],
+   [
+    "Metro State University",
+    "place"
+   ]
+  ],
+  "relations": [
+   [
+    "October 12, 2026",
+    "deadline is",
+    "Fall 2026 first session courses end"
+   ],
+   [
+    "October 14, 2026",
+    "deadline is",
+    "Fall 2026 second session courses begin"
+   ],
+   [
+    "October 20, 2026",
+    "deadline is",
+    "Fall 2026 second session courses last date to drop with a refund"
+   ],
+   [
+    "October 30, 2026",
+    "deadline is",
+    "Fall 2026 alternative learning strategies registration deadline"
+   ],
+   [
+    "November 11, 2026",
+    "event is",
+    "Veterans Day"
+   ],
+   [
+    "November 11, 2026",
+    "event is",
+    "Buildings Closed"
+   ],
+   [
+    "November 25, 2026",
+    "event is",
+    "Thanksgiving holiday"
+   ],
+   [
+    "Veterans Day",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Thanksgiving holiday",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Buildings Closed",
+    "located in",
+    "Metro State University"
+   ]
+  ]
+ },
+ "7dfbf3614719319e": {
+  "entities": [
+   [
+    "Fall 2026",
+    "term"
+   ],
+   [
+    "Thanksgiving holiday",
+    "event"
+   ],
+   [
+    "November 26, 2026",
+    "date"
+   ],
+   [
+    "November 27, 2026",
+    "date"
+   ],
+   [
+    "November 28, 2026",
+    "date"
+   ],
+   [
+    "November 29, 2026",
+    "date"
+   ],
+   [
+    "December 13, 2026",
+    "date"
+   ],
+   [
+    "Degree Conferred date",
+    "event"
+   ],
+   [
+    "Metro State University",
+    "place"
+   ]
+  ],
+  "relations": [
+   [
+    "Thanksgiving holiday",
+    "begins on",
+    "November 26, 2026"
+   ],
+   [
+    "Thanksgiving holiday",
+    "ends on",
+    "November 29, 2026"
+   ],
+   [
+    "Fall 2026 second session and full session semester courses end",
+    "occurs on",
+    "December 13, 2026"
+   ],
+   [
+    "Degree Conferred date",
+    "occurs on",
+    "December 13, 2026"
+   ],
+   [
+    "Thanksgiving holiday",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Fall 2026",
+    "contains",
+    "Thanksgiving holiday"
+   ],
+   [
+    "Fall 2026",
+    "contains",
+    "Degree Conferred date"
+   ]
+  ]
+ },
+ "896c055aef948c02": {
+  "entities": [
+   [
+    "Fall 2026",
+    "term"
+   ],
+   [
+    "December 16, 2026",
+    "date"
+   ],
+   [
+    "December 21, 2026",
+    "date"
+   ],
+   [
+    "December 22, 2026",
+    "date"
+   ],
+   [
+    "December 23, 2026",
+    "date"
+   ],
+   [
+    "December 24, 2026",
+    "date"
+   ],
+   [
+    "faculty duty days",
+    "event"
+   ],
+   [
+    "grades are due",
+    "deadline"
+   ],
+   [
+    "Holiday week/buildings closed/limited services",
+    "event"
+   ]
+  ],
+  "relations": [
+   [
+    "December 16, 2026",
+    "deadline is",
+    "Fall 2026 grades are due 11:59 pm"
+   ],
+   [
+    "December 16, 2026",
+    "begins on",
+    "Fall 2026 faculty duty days end"
+   ],
+   [
+    "December 21, 2026",
+    "connects to",
+    "Holiday week/buildings closed/limited services"
+   ],
+   [
+    "December 22, 2026",
+    "connects to",
+    "Holiday week/buildings closed/limited services"
+   ],
+   [
+    "December 23, 2026",
+    "connects to",
+    "Holiday week/buildings closed/limited services"
+   ],
+   [
+    "December 24, 2026",
+    "connects to",
+    "Holiday week/buildings closed/limited services"
+   ]
+  ]
+ },
+ "3088f5a40b79d5b5": {
+  "entities": [
+   [
+    "Winter holiday",
+    "event"
+   ],
+   [
+    "Holiday week",
+    "event"
+   ],
+   [
+    "Fall 2026",
+    "term"
+   ],
+   [
+    "December 25, 2026",
+    "date"
+   ],
+   [
+    "December 26, 2026",
+    "date"
+   ],
+   [
+    "December 27, 2026",
+    "date"
+   ],
+   [
+    "December 28, 2026",
+    "date"
+   ],
+   [
+    "December 29, 2026",
+    "date"
+   ],
+   [
+    "December 30, 2026",
+    "date"
+   ],
+   [
+    "December 31, 2026",
+    "date"
+   ],
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "buildings",
+    "building"
+   ]
+  ],
+  "relations": [
+   [
+    "Winter holiday",
+    "begins on",
+    "December 25, 2026"
+   ],
+   [
+    "Holiday week",
+    "begins on",
+    "December 26, 2026"
+   ],
+   [
+    "Winter holiday",
+    "connects to",
+    "Holiday week"
+   ],
+   [
+    "Fall 2026",
+    "contains",
+    "December 25, 2026"
+   ],
+   [
+    "Fall 2026",
+    "contains",
+    "December 26, 2026"
+   ],
+   [
+    "Fall 2026",
+    "contains",
+    "December 27, 2026"
+   ],
+   [
+    "Fall 2026",
+    "contains",
+    "December 28, 2026"
+   ],
+   [
+    "Fall 2026",
+    "contains",
+    "December 29, 2026"
+   ],
+   [
+    "Fall 2026",
+    "contains",
+    "December 30, 2026"
+   ],
+   [
+    "Fall 2026",
+    "contains",
+    "December 31, 2026"
+   ],
+   [
+    "Winter holiday",
+    "deadline is",
+    "buildings closed"
+   ],
+   [
+    "Holiday week",
+    "deadline is",
+    "buildings closed/limited services"
+   ],
+   [
+    "Metro State University",
+    "located in",
+    "buildings"
+   ]
+  ]
+ },
+ "2a6a805e5f17b791": {
+  "entities": [
+   [
+    "New Year\u2019s Day holiday",
+    "event"
+   ],
+   [
+    "Fall 2026",
+    "term"
+   ],
+   [
+    "Friday, January 1, 2027",
+    "date"
+   ],
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "buildings",
+    "buildings"
+   ]
+  ],
+  "relations": [
+   [
+    "New Year\u2019s Day holiday",
+    "begins on",
+    "Friday, January 1, 2027"
+   ],
+   [
+    "New Year\u2019s Day holiday",
+    "connects to",
+    "Fall 2026"
+   ],
+   [
+    "Fall 2026",
+    "is part of",
+    "Metro State University"
+   ],
+   [
+    "Friday, January 1, 2027",
+    "is a",
+    "date"
+   ],
+   [
+    "buildings",
+    "is closed on",
+    "Friday, January 1, 2027"
+   ]
+  ]
+ },
+ "ef27d91bb6b23a10": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Admissions Office",
+    "office"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "program"
+   ],
+   [
+    "application",
+    "event"
+   ],
+   [
+    "email address",
+    "event"
+   ],
+   [
+    "transcript submission",
+    "event"
+   ],
+   [
+    "credit transfer information",
+    "event"
+   ],
+   [
+    "international student instructions",
+    "event"
+   ],
+   [
+    "domestic students",
+    "people's roles"
+   ],
+   [
+    "undocumented and DACAmented students",
+    "people's roles"
+   ]
+  ],
+  "relations": [
+   [
+    "Admissions Office",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "application",
+    "begins on",
+    "Undergraduate Applicant FAQ"
+   ],
+   [
+    "email address",
+    "connects to",
+    "application"
+   ],
+   [
+    "transcript submission",
+    "deadline is",
+    "application"
+   ],
+   [
+    "credit transfer information",
+    "deadline is",
+    "application"
+   ],
+   [
+    "international student instructions",
+    "deadline is",
+    "application"
+   ],
+   [
+    "domestic students",
+    "supported by",
+    "Admissions Office"
+   ],
+   [
+    "undocumented and DACAmented students",
+    "supported by",
+    "Admissions Office"
+   ]
+  ]
+ },
+ "c6518cb4ff4f7d81": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "program"
+   ],
+   [
+    "International Degree-Seeking Student Application",
+    "program"
+   ],
+   [
+    "Metro State Admissions Office",
+    "office"
+   ],
+   [
+    "Spring",
+    "term"
+   ],
+   [
+    "Summer",
+    "term"
+   ],
+   [
+    "Fall",
+    "term"
+   ],
+   [
+    "October 1",
+    "deadline"
+   ],
+   [
+    "March 1",
+    "deadline"
+   ],
+   [
+    "August 1",
+    "deadline"
+   ],
+   [
+    "International students",
+    "people's roles"
+   ]
+  ],
+  "relations": [
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "application steps"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "deadlines"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "international student instructions"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "transcript submission"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "credit transfer information"
+   ],
+   [
+    "Spring",
+    "has deadline",
+    "October 1"
+   ],
+   [
+    "Summer",
+    "has deadline",
+    "March 1"
+   ],
+   [
+    "Fall",
+    "has deadline",
+    "August 1"
+   ],
+   [
+    "International students",
+    "apply through",
+    "International Degree-Seeking Student Application"
+   ],
+   [
+    "Metro State Admissions Office",
+    "supports",
+    "domestic students"
+   ],
+   [
+    "International students",
+    "connect with",
+    "Metro State Admissions Office"
+   ]
+  ]
+ },
+ "e38b761abe7c447a": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "program"
+   ],
+   [
+    "International Student Services",
+    "office"
+   ],
+   [
+    "admissions@metrostate.edu",
+    "email"
+   ],
+   [
+    "651.793.1315",
+    "phone"
+   ],
+   [
+    "Admissions Office",
+    "office"
+   ],
+   [
+    "651.793.1302",
+    "phone"
+   ],
+   [
+    "application",
+    "event"
+   ],
+   [
+    "transcripts",
+    "event"
+   ],
+   [
+    "email",
+    "event"
+   ],
+   [
+    "deadline",
+    "event"
+   ]
+  ],
+  "relations": [
+   [
+    "Metro State University",
+    "located in",
+    "Undergraduate Applicant FAQ"
+   ],
+   [
+    "International Student Services",
+    "connects to",
+    "application"
+   ],
+   [
+    "International Student Services",
+    "connects to",
+    "transcripts"
+   ],
+   [
+    "admissions@metrostate.edu",
+    "connects to",
+    "application"
+   ],
+   [
+    "651.793.1315",
+    "connects to",
+    "application"
+   ],
+   [
+    "Admissions Office",
+    "connects to",
+    "application"
+   ],
+   [
+    "651.793.1302",
+    "connects to",
+    "application"
+   ],
+   [
+    "application",
+    "deadline is",
+    "deadline"
+   ],
+   [
+    "transcripts",
+    "deadline is",
+    "deadline"
+   ],
+   [
+    "email",
+    "deadline is",
+    "deadline"
+   ]
+  ]
+ },
+ "094401c70de141b8": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "program"
+   ],
+   [
+    "Submitting Official Transcripts page",
+    "page"
+   ],
+   [
+    "Minnesota State colleges or universities",
+    "place"
+   ],
+   [
+    "transcripts",
+    "document"
+   ],
+   [
+    "Metro State",
+    "place"
+   ],
+   [
+    "MN State",
+    "organization"
+   ],
+   [
+    "transcript",
+    "document"
+   ],
+   [
+    "hold",
+    "status"
+   ],
+   [
+    "previous school",
+    "institution"
+   ]
+  ],
+  "relations": [
+   [
+    "Submitting Official Transcripts page",
+    "located in",
+    "Undergraduate Applicant FAQ"
+   ],
+   [
+    "Metro State University",
+    "is part of",
+    "MN State"
+   ],
+   [
+    "transcripts",
+    "can be accessed without fee",
+    "Metro State University"
+   ],
+   [
+    "transcript",
+    "may have hold",
+    "hold"
+   ],
+   [
+    "previous school",
+    "needs to resolve",
+    "hold"
+   ]
+  ]
+ },
+ "9e390c917f291bd5": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Metro State Admissions",
+    "office"
+   ],
+   [
+    "transcripts",
+    "program"
+   ],
+   [
+    "international student instructions",
+    "program"
+   ],
+   [
+    "credit transfer information",
+    "program"
+   ],
+   [
+    "registrar's office",
+    "office"
+   ],
+   [
+    "official transcripts",
+    "program"
+   ],
+   [
+    "email",
+    "medium"
+   ],
+   [
+    "physical transcripts",
+    "medium"
+   ],
+   [
+    "original stamped sealed envelope",
+    "medium"
+   ],
+   [
+    "returning student",
+    "person's role"
+   ],
+   [
+    "previous institution",
+    "place"
+   ]
+  ],
+  "relations": [
+   [
+    "Metro State Admissions",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "official transcripts",
+    "deadline is",
+    "transcripts"
+   ],
+   [
+    "transcripts",
+    "connects to",
+    "Metro State Admissions"
+   ],
+   [
+    "transcripts",
+    "begins on",
+    "Submitting Official Transcripts page"
+   ],
+   [
+    "registrar's office",
+    "located in",
+    "previous institution"
+   ],
+   [
+    "previous institution",
+    "connects to",
+    "letter of non-enrollment or non-attendance"
+   ],
+   [
+    "returning student",
+    "requires",
+    "new set of official transcripts"
+   ],
+   [
+    "official transcripts",
+    "not accepted via",
+    "email"
+   ],
+   [
+    "official transcripts",
+    "not accepted via",
+    "physical transcripts"
+   ],
+   [
+    "physical transcripts",
+    "not accepted if removed from",
+    "original stamped sealed envelope"
+   ]
+  ]
+ },
+ "2cd68ef8883d5a2d": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Degree Audit Report (DAR)",
+    "program"
+   ],
+   [
+    "transcripts",
+    "document"
+   ],
+   [
+    "academic advisor",
+    "person's role"
+   ]
+  ],
+  "relations": [
+   [
+    "Metro State University",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Degree Audit Report (DAR)",
+    "is",
+    "official review"
+   ],
+   [
+    "transcripts",
+    "used to",
+    "evaluate credits"
+   ],
+   [
+    "academic advisor",
+    "meets with",
+    "student"
+   ]
+  ]
+ },
+ "d688cb10bb84b4dc": {
+  "entities": [
+   [
+    "Transferology",
+    "tool"
+   ],
+   [
+    "Metro State University",
+    "university"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "document"
+   ],
+   [
+    "application steps",
+    "program"
+   ],
+   [
+    "deadlines",
+    "deadline"
+   ],
+   [
+    "international student instructions",
+    "program"
+   ],
+   [
+    "transcript submission",
+    "program"
+   ],
+   [
+    "credit transfer information",
+    "program"
+   ],
+   [
+    "students",
+    "people's roles"
+   ],
+   [
+    "Transferology database",
+    "database"
+   ],
+   [
+    "unofficial evaluation",
+    "evaluation"
+   ]
+  ],
+  "relations": [
+   [
+    "Transferology",
+    "is used by",
+    "students"
+   ],
+   [
+    "Transferology",
+    "connects to",
+    "Metro State University"
+   ],
+   [
+    "Transferology",
+    "is an",
+    "unofficial evaluation"
+   ],
+   [
+    "Transferology database",
+    "is part of",
+    "Transferology"
+   ],
+   [
+    "Metro State University",
+    "has",
+    "Undergraduate Applicant FAQ"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "application steps"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "deadlines"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "international student instructions"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "transcript submission"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "credit transfer information"
+   ]
+  ]
+ },
+ "2622e429e6fe3be0": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Transferology",
+    "program"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "program"
+   ],
+   [
+    "Transferology Resource Guide",
+    "program"
+   ],
+   [
+    "Welcome to Transferology",
+    "event"
+   ],
+   [
+    "Transferology: Will My Courses Transfer",
+    "event"
+   ]
+  ],
+  "relations": [
+   [
+    "Transferology Resource Guide",
+    "connects to",
+    "Transferology"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "contains",
+    "Transferology Resource Guide"
+   ],
+   [
+    "Welcome to Transferology",
+    "is part of",
+    "Transferology"
+   ],
+   [
+    "Transferology: Will My Courses Transfer",
+    "is part of",
+    "Transferology"
+   ]
+  ]
+ },
+ "ac1347cdb598ee33": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "program"
+   ],
+   [
+    "Transferology",
+    "program"
+   ],
+   [
+    "admitted student checklist",
+    "program"
+   ],
+   [
+    "Update Personal Information page",
+    "program"
+   ],
+   [
+    "acceptance packet",
+    "office"
+   ],
+   [
+    "transcript submission",
+    "program"
+   ],
+   [
+    "credit transfer information",
+    "program"
+   ],
+   [
+    "application steps",
+    "program"
+   ],
+   [
+    "deadlines",
+    "deadline"
+   ],
+   [
+    "international student instructions",
+    "program"
+   ],
+   [
+    "replacement course",
+    "program"
+   ],
+   [
+    "degree programs",
+    "program"
+   ],
+   [
+    "personal information",
+    "office"
+   ],
+   [
+    "student",
+    "person's role"
+   ],
+   [
+    "accepted student",
+    "person's role"
+   ]
+  ],
+  "relations": [
+   [
+    "Metro State University",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "begins on",
+    "admissions.txt p1"
+   ],
+   [
+    "Transferology",
+    "connects to",
+    "Metro State University"
+   ],
+   [
+    "credit transfer information",
+    "deadline is",
+    "deadlines"
+   ],
+   [
+    "admitted student checklist",
+    "connects to",
+    "Metro State University"
+   ],
+   [
+    "Update Personal Information page",
+    "connects to",
+    "Metro State University"
+   ],
+   [
+    "acceptance packet",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "transcript submission",
+    "connects to",
+    "Metro State University"
+   ],
+   [
+    "application steps",
+    "connects to",
+    "Metro State University"
+   ],
+   [
+    "international student instructions",
+    "connects to",
+    "Metro State University"
+   ],
+   [
+    "replacement course",
+    "connects to",
+    "Metro State University"
+   ],
+   [
+    "degree programs",
+    "connects to",
+    "Metro State University"
+   ],
+   [
+    "personal information",
+    "connects to",
+    "Metro State University"
+   ],
+   [
+    "student",
+    "has role",
+    "accepted student"
+   ],
+   [
+    "accepted student",
+    "receives",
+    "acceptance packet"
+   ]
+  ]
+ },
+ "956b1b026c0857fc": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Find Your Advisor webpage",
+    "webpage"
+   ],
+   [
+    "Gateway Student Services",
+    "office"
+   ],
+   [
+    "www.metrostate.edu",
+    "webpage"
+   ],
+   [
+    "Metro State IT (Information Technology) Services",
+    "office"
+   ],
+   [
+    "StarID",
+    "term"
+   ],
+   [
+    "go.minnstate.edu",
+    "domain"
+   ],
+   [
+    "admitted students",
+    "people's roles"
+   ],
+   [
+    "Financial Aid",
+    "program"
+   ],
+   [
+    "Student Email",
+    "program"
+   ],
+   [
+    "application steps",
+    "program"
+   ],
+   [
+    "deadlines",
+    "term"
+   ],
+   [
+    "credit transfer information",
+    "program"
+   ],
+   [
+    "transcript submission",
+    "program"
+   ],
+   [
+    "international student instructions",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "Metro State University",
+    "located in",
+    "www.metrostate.edu"
+   ],
+   [
+    "Find Your Advisor webpage",
+    "connects to",
+    "Metro State University"
+   ],
+   [
+    "Gateway Student Services",
+    "connects to",
+    "Financial Aid"
+   ],
+   [
+    "www.metrostate.edu",
+    "connects to",
+    "Student Email"
+   ],
+   [
+    "StarID",
+    "deadline is",
+    "deadlines"
+   ],
+   [
+    "StarID",
+    "connects to",
+    "go.minnstate.edu"
+   ],
+   [
+    "admitted students",
+    "connects to",
+    "Find Your Advisor webpage"
+   ],
+   [
+    "Metro State IT (Information Technology) Services",
+    "connects to",
+    "Student Email"
+   ],
+   [
+    "application steps",
+    "connects to",
+    "deadlines"
+   ],
+   [
+    "credit transfer information",
+    "connects to",
+    "deadlines"
+   ],
+   [
+    "transcript submission",
+    "connects to",
+    "deadlines"
+   ],
+   [
+    "international student instructions",
+    "connects to",
+    "deadlines"
+   ]
+  ]
+ },
+ "af1b5ec10d12f0b9": {
+  "entities": [
+   [
+    "StarID Self Service",
+    "office"
+   ],
+   [
+    "Minnesota State Information Technology (IT) Services",
+    "office"
+   ],
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "StarID Self Service",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Minnesota State Information Technology (IT) Services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "begins on",
+    "admissions.txt p1"
+   ],
+   [
+    "StarID Self Service",
+    "connects to",
+    "StarID Self Service"
+   ],
+   [
+    "Minnesota State Information Technology (IT) Services",
+    "connects to",
+    "Minnesota State Information Technology (IT) Services"
+   ]
+  ]
+ },
+ "a5fd4a6f9baa57bf": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Admissions Office",
+    "office"
+   ],
+   [
+    "StarID",
+    "program"
+   ],
+   [
+    "Tech ID",
+    "program"
+   ],
+   [
+    "admissions@metrostate.edu",
+    "email"
+   ],
+   [
+    "651.793.1302",
+    "phone"
+   ],
+   [
+    "international student instructions",
+    "program"
+   ],
+   [
+    "transcript submission",
+    "program"
+   ],
+   [
+    "credit transfer information",
+    "program"
+   ],
+   [
+    "application steps",
+    "program"
+   ],
+   [
+    "deadlines",
+    "program"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "StarID",
+    "is",
+    "student username"
+   ],
+   [
+    "Tech ID",
+    "is",
+    "eight digits"
+   ],
+   [
+    "StarID",
+    "connected to",
+    "student email account"
+   ],
+   [
+    "Tech ID",
+    "obtained after",
+    "gaining admission"
+   ],
+   [
+    "StarID",
+    "format is",
+    "two letters, four numbers, two letters"
+   ],
+   [
+    "Tech ID",
+    "format is",
+    "eight digits"
+   ],
+   [
+    "Admissions Office",
+    "can be contacted via",
+    "admissions@metrostate.edu"
+   ],
+   [
+    "Admissions Office",
+    "can be contacted via",
+    "651.793.1302"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "application steps"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "deadlines"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "international student instructions"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "transcript submission"
+   ],
+   [
+    "Undergraduate Applicant FAQ",
+    "covers",
+    "credit transfer information"
+   ]
+  ]
+ },
+ "c289124ecff6abb7": {
+  "entities": [
+   [
+    "E. 7th Street",
+    "street"
+   ],
+   [
+    "Maria Avenue",
+    "street"
+   ],
+   [
+    "Mounds Blvd.",
+    "street"
+   ],
+   [
+    "Bates Avenue",
+    "street"
+   ],
+   [
+    "SKYWAY",
+    "street"
+   ],
+   [
+    "NORTH LIBRARY",
+    "building"
+   ],
+   [
+    "PARKING LOT",
+    "facility"
+   ],
+   [
+    "LIBRARY",
+    "building"
+   ],
+   [
+    "AND",
+    "building"
+   ],
+   [
+    "LEARNING",
+    "building"
+   ],
+   [
+    "CENTER",
+    "building"
+   ],
+   [
+    "LIB",
+    "building"
+   ],
+   [
+    "Legend",
+    "legend"
+   ],
+   [
+    "ALL-GENDER RESTROOM",
+    "facility"
+   ],
+   [
+    "PARKING RAMP AND LOT",
+    "facility"
+   ],
+   [
+    "LACTATION SPACE",
+    "facility"
+   ],
+   [
+    "TWO-HOUR LIBRARY PARKING*",
+    "facility"
+   ],
+   [
+    "BABY CHANGING STATION",
+    "facility"
+   ],
+   [
+    "GROW-IT CENTER",
+    "building"
+   ],
+   [
+    "RESTROOMS",
+    "facility"
+   ],
+   [
+    "PERMIT ONLY PARKING",
+    "facility"
+   ],
+   [
+    "SAINT PAUL PUBLIC LIBRARY",
+    "building"
+   ],
+   [
+    "Dayton\u2019s Bluff",
+    "location"
+   ]
+  ],
+  "relations": [
+   [
+    "NORTH LIBRARY",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "LIBRARY",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "AND",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "LEARNING",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "CENTER",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "LIB",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "GROW-IT CENTER",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "SAINT PAUL PUBLIC LIBRARY",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "PARKING LOT",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "ALL-GENDER RESTROOM",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "PARKING RAMP AND LOT",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "LACTATION SPACE",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "TWO-HOUR LIBRARY PARKING*",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "BABY CHANGING STATION",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ],
+   [
+    "RESTROOMS",
+    "located in",
+    "Dayton\u2019s Bluff"
+   ]
+  ]
+ },
+ "44bff35910000af0": {
+  "entities": [
+   [
+    "ATM",
+    "facility"
+   ],
+   [
+    "PARKING PAY KIOSK",
+    "facility"
+   ],
+   [
+    "GENERAL PARKING",
+    "facility"
+   ],
+   [
+    "LIBRARY PARKING LOT",
+    "facility"
+   ],
+   [
+    "FINE ARTS STUDIO",
+    "facility"
+   ],
+   [
+    "ELEVATORS",
+    "facility"
+   ],
+   [
+    "REFLECTION ROOM",
+    "facility"
+   ],
+   [
+    "COURTYARD PARKING",
+    "facility"
+   ],
+   [
+    "FITNESS ROOM",
+    "facility"
+   ],
+   [
+    "SECURITY DESK",
+    "facility"
+   ],
+   [
+    "VENDING MACHINE",
+    "facility"
+   ],
+   [
+    "EMERGENCY CODE BLUE",
+    "facility"
+   ],
+   [
+    "PHONE",
+    "facility"
+   ],
+   [
+    "VIDEO PHONE",
+    "facility"
+   ],
+   [
+    "INFORMATION DESK",
+    "facility"
+   ],
+   [
+    "7 TH STREET PARKING LOT",
+    "facility"
+   ],
+   [
+    "STUDENT CENTER",
+    "facility"
+   ],
+   [
+    "SC",
+    "facility"
+   ]
+  ],
+  "relations": [
+   [
+    "STUDENT CENTER",
+    "is",
+    "SC"
+   ],
+   [
+    "LIBRARY PARKING LOT",
+    "is",
+    "facility"
+   ],
+   [
+    "COURTYARD PARKING",
+    "is",
+    "facility"
+   ],
+   [
+    "7 TH STREET PARKING LOT",
+    "is",
+    "facility"
+   ],
+   [
+    "REFLECTION ROOM",
+    "is",
+    "facility"
+   ],
+   [
+    "ELEVATORS",
+    "is",
+    "facility"
+   ],
+   [
+    "FINE ARTS STUDIO",
+    "is",
+    "facility"
+   ],
+   [
+    "FITNESS ROOM",
+    "is",
+    "facility"
+   ],
+   [
+    "SECURITY DESK",
+    "is",
+    "facility"
+   ],
+   [
+    "VENDING MACHINE",
+    "is",
+    "facility"
+   ],
+   [
+    "EMERGENCY CODE BLUE",
+    "is",
+    "facility"
+   ],
+   [
+    "PHONE",
+    "is",
+    "facility"
+   ],
+   [
+    "VIDEO PHONE",
+    "is",
+    "facility"
+   ],
+   [
+    "INFORMATION DESK",
+    "is",
+    "facility"
+   ],
+   [
+    "ATM",
+    "is",
+    "facility"
+   ]
+  ]
+ },
+ "fb7e8217793a3bc2": {
+  "entities": [
+   [
+    "ST. JOHN\u2019S HALL (SJH)",
+    "building"
+   ],
+   [
+    "FOUNDERS HALL (FH)",
+    "building"
+   ],
+   [
+    "JASON R. CARTER SCIENCE EDUCATION CENTER (SEC)",
+    "building"
+   ],
+   [
+    "TUNNEL",
+    "building"
+   ],
+   [
+    "NEW PARKING RAMP",
+    "building"
+   ],
+   [
+    "MAIN (NM)",
+    "building"
+   ],
+   [
+    "STUDENT, EMPLOYEE AND GUEST PARKING",
+    "parking lot"
+   ],
+   [
+    "PARKING LOT",
+    "parking lot"
+   ],
+   [
+    "E. 6th Street",
+    "street"
+   ],
+   [
+    "Revision Date",
+    "date"
+   ]
+  ],
+  "relations": [
+   [
+    "ST. JOHN\u2019S HALL (SJH)",
+    "located in",
+    "campus"
+   ],
+   [
+    "FOUNDERS HALL (FH)",
+    "located in",
+    "campus"
+   ],
+   [
+    "JASON R. CARTER SCIENCE EDUCATION CENTER (SEC)",
+    "located in",
+    "campus"
+   ],
+   [
+    "TUNNEL",
+    "located in",
+    "campus"
+   ],
+   [
+    "NEW PARKING RAMP",
+    "located in",
+    "campus"
+   ],
+   [
+    "MAIN (NM)",
+    "located in",
+    "campus"
+   ],
+   [
+    "STUDENT, EMPLOYEE AND GUEST PARKING",
+    "located in",
+    "campus"
+   ],
+   [
+    "PARKING LOT",
+    "located in",
+    "campus"
+   ],
+   [
+    "E. 6th Street",
+    "located in",
+    "campus"
+   ],
+   [
+    "Revision Date",
+    "deadline is",
+    "3/25"
+   ]
+  ]
+ },
+ "ca1a09f756703a44": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Registration and course catalog",
+    "program"
+   ],
+   [
+    "Course catalog",
+    "program"
+   ],
+   [
+    "Course schedule",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "Registration and course catalog",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Course catalog",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Course schedule",
+    "located in",
+    "Metro State University"
+   ]
+  ]
+ },
+ "6379cc75393706f6": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Registrar's Office",
+    "office"
+   ],
+   [
+    "eServices",
+    "office"
+   ],
+   [
+    "StarID",
+    "program"
+   ],
+   [
+    "Academic Forgiveness",
+    "program"
+   ],
+   [
+    "Common Market Passport",
+    "program"
+   ],
+   [
+    "Immunization record form",
+    "form"
+   ],
+   [
+    "Registration holds",
+    "program"
+   ],
+   [
+    "Repeating a course",
+    "program"
+   ],
+   [
+    "Waitlist and course cancellations",
+    "program"
+   ],
+   [
+    "Registration appeals",
+    "program"
+   ],
+   [
+    "Making registration changes",
+    "program"
+   ],
+   [
+    "Choosing classes",
+    "program"
+   ],
+   [
+    "Delivery method (type) of courses",
+    "program"
+   ],
+   [
+    "Online courses",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "Metro State University",
+    "contains",
+    "Registrar's Office"
+   ],
+   [
+    "Registrar's Office",
+    "connects to",
+    "eServices"
+   ],
+   [
+    "eServices",
+    "requires",
+    "StarID"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Academic Forgiveness"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Common Market Passport"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Immunization record form"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Registration holds"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Repeating a course"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Waitlist and course cancellations"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Registration appeals"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Making registration changes"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Choosing classes"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Delivery method (type) of courses"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Online courses"
+   ]
+  ]
+ },
+ "5a39e1ca20fb8a8f": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "eServices",
+    "office"
+   ],
+   [
+    "Spring 2027",
+    "term"
+   ],
+   [
+    "Summer 2027",
+    "term"
+   ],
+   [
+    "January 11\u2013May 3, 2027",
+    "date"
+   ],
+   [
+    "May 15\u2013August 13, 2027",
+    "date"
+   ],
+   [
+    "apply today",
+    "event"
+   ],
+   [
+    "Gateway Student Services",
+    "office"
+   ]
+  ],
+  "relations": [
+   [
+    "apply today",
+    "begins on",
+    "January 11\u2013May 3, 2027"
+   ],
+   [
+    "apply today",
+    "begins on",
+    "May 15\u2013August 13, 2027"
+   ],
+   [
+    "Spring 2027",
+    "begins on",
+    "January 11, 2027"
+   ],
+   [
+    "Summer 2027",
+    "begins on",
+    "May 15, 2027"
+   ],
+   [
+    "Gateway Student Services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "eServices",
+    "located in",
+    "Metro State University"
+   ]
+  ]
+ },
+ "d6119b2197547676": {
+  "entities": [
+   [
+    "Fall 2027",
+    "term"
+   ],
+   [
+    "Spring 2027",
+    "term"
+   ],
+   [
+    "Summer/Fall 2027",
+    "term"
+   ],
+   [
+    "August 21\u2013December 12, 2027",
+    "date"
+   ],
+   [
+    "Monday, October 19, 2026",
+    "date"
+   ],
+   [
+    "Thursday, October 1, 2026",
+    "date"
+   ],
+   [
+    "first week of March, 2027",
+    "date"
+   ],
+   [
+    "eServices",
+    "office"
+   ],
+   [
+    "Graduate Students",
+    "group"
+   ],
+   [
+    "Select Cohort Students",
+    "group"
+   ],
+   [
+    "120+ CR",
+    "group"
+   ],
+   [
+    "90\u2013119 CR",
+    "group"
+   ],
+   [
+    "60\u201389 CR",
+    "group"
+   ]
+  ],
+  "relations": [
+   [
+    "Spring 2027",
+    "begins on",
+    "Monday, October 19, 2026"
+   ],
+   [
+    "Spring 2027 class schedule",
+    "available in",
+    "eServices"
+   ],
+   [
+    "Spring 2027 class schedule",
+    "available on",
+    "Thursday, October 1, 2026"
+   ],
+   [
+    "Summer/Fall 2027 class schedule",
+    "available in",
+    "eServices"
+   ],
+   [
+    "Summer/Fall 2027 class schedule",
+    "available on",
+    "first week of March, 2027"
+   ],
+   [
+    "Fall 2027",
+    "begins on",
+    "August 21, 2027"
+   ],
+   [
+    "Fall 2027",
+    "ends on",
+    "December 12, 2027"
+   ],
+   [
+    "Spring 2027 Registration Windows",
+    "based on",
+    "completed and transfer credits"
+   ],
+   [
+    "Monday, October 19, 8 a.m.",
+    "deadline is",
+    "Graduate Students"
+   ],
+   [
+    "Monday, October 19, 8 a.m.",
+    "deadline is",
+    "Select Cohort Students"
+   ],
+   [
+    "Monday, October 19, 8 a.m.",
+    "deadline is",
+    "120+ CR"
+   ],
+   [
+    "Thursday, October 22, 8 a.m.",
+    "deadline is",
+    "90\u2013119 CR"
+   ],
+   [
+    "Tuesday, October 27, 8 a.m.",
+    "deadline is",
+    "60\u201389 CR"
+   ]
+  ]
+ },
+ "e6a898a496faae41": {
+  "entities": [
+   [
+    "Friday, October 30, 8 a.m. 0\u201359 CR",
+    "date"
+   ],
+   [
+    "Spring Visiting Student Registration Opens Monday, November 9, 8 a.m.",
+    "deadline"
+   ],
+   [
+    "Spring Registration for Senior Citizens (62 and older) opens Tuesday January 12, 8 a.m.",
+    "deadline"
+   ],
+   [
+    "Undergraduate Advising Centers for each college or school",
+    "place"
+   ],
+   [
+    "Your assigned academic advisor",
+    "person's role"
+   ],
+   [
+    "degree audit report (DARs)",
+    "document"
+   ]
+  ],
+  "relations": [
+   [
+    "Spring Visiting Student Registration Opens Monday, November 9, 8 a.m.",
+    "deadline is",
+    "Spring Visiting Student Registration"
+   ],
+   [
+    "Spring Registration for Senior Citizens (62 and older) opens Tuesday January 12, 8 a.m.",
+    "deadline is",
+    "Spring Registration for Senior Citizens"
+   ],
+   [
+    "Your assigned academic advisor",
+    "located in",
+    "degree audit report (DARs)"
+   ],
+   [
+    "Undergraduate Advising Centers for each college or school",
+    "connects to",
+    "Your assigned academic advisor"
+   ]
+  ]
+ },
+ "39f1453aa9d45ac0": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "registration window",
+    "term"
+   ],
+   [
+    "eServices",
+    "place"
+   ],
+   [
+    "degree audit report",
+    "document"
+   ],
+   [
+    "payment plan",
+    "term"
+   ],
+   [
+    "placement assessments",
+    "program"
+   ],
+   [
+    "waitlist",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "Metro State University",
+    "has",
+    "registration window"
+   ],
+   [
+    "registration window",
+    "begins on",
+    "term"
+   ],
+   [
+    "eServices",
+    "contains",
+    "Registration Holds"
+   ],
+   [
+    "degree audit report",
+    "connects to",
+    "degree requirements"
+   ],
+   [
+    "payment plan",
+    "connects to",
+    "financial aid"
+   ],
+   [
+    "placement assessments",
+    "helps select",
+    "math and writing courses"
+   ],
+   [
+    "waitlist",
+    "is for",
+    "full courses"
+   ]
+  ]
+ },
+ "95047518aabd433e": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "registration windows",
+    "term"
+   ],
+   [
+    "course catalog page",
+    "page"
+   ],
+   [
+    "Student services + support directory",
+    "service"
+   ]
+  ],
+  "relations": [
+   [
+    "Metro State University",
+    "contains",
+    "registration windows"
+   ],
+   [
+    "Metro State University",
+    "contains",
+    "course catalog page"
+   ],
+   [
+    "Metro State University",
+    "contains",
+    "Student services + support directory"
+   ]
+  ]
+ },
+ "5207d7e35511fb16": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "College Board Accuplacer",
+    "program"
+   ],
+   [
+    "registration windows",
+    "term"
+   ],
+   [
+    "course delivery methods",
+    "term"
+   ],
+   [
+    "general registration guidance",
+    "term"
+   ],
+   [
+    "reading comprehension",
+    "term"
+   ],
+   [
+    "written English",
+    "term"
+   ],
+   [
+    "math",
+    "term"
+   ]
+  ],
+  "relations": [
+   [
+    "College Board Accuplacer",
+    "is designated as",
+    "placement instrument"
+   ],
+   [
+    "placement instrument",
+    "assesses",
+    "reading comprehension"
+   ],
+   [
+    "placement instrument",
+    "assesses",
+    "written English"
+   ],
+   [
+    "placement instrument",
+    "assesses",
+    "math"
+   ]
+  ]
+ },
+ "7b8a90ef5306bbe1": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ]
+  ],
+  "relations": []
+ },
+ "109b2b2c6357837b": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Student Parent Center",
+    "building"
+   ],
+   [
+    "Mantra Health",
+    "program"
+   ],
+   [
+    "Single Stop",
+    "program"
+   ],
+   [
+    "Student support services",
+    "program"
+   ],
+   [
+    "academic success services",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "Student support services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Student Parent Center",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Mantra Health",
+    "connects to",
+    "Student support services"
+   ],
+   [
+    "Single Stop",
+    "connects to",
+    "Student support services"
+   ]
+  ]
+ },
+ "84a76c61e96b1d05": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Togetherall",
+    "program"
+   ],
+   [
+    "Clinical counseling",
+    "program"
+   ],
+   [
+    "Mantra's Student Care Hub",
+    "office"
+   ],
+   [
+    "211 Basic Needs Resource Hub",
+    "office"
+   ],
+   [
+    "United Way 211",
+    "program"
+   ],
+   [
+    "Saint Paul campus",
+    "place"
+   ],
+   [
+    "898211",
+    "phone number"
+   ],
+   [
+    "800.543.7709",
+    "phone number"
+   ],
+   [
+    "English",
+    "language"
+   ],
+   [
+    "Spanish",
+    "language"
+   ],
+   [
+    "Hmong",
+    "language"
+   ]
+  ],
+  "relations": [
+   [
+    "Mantra's Student Care Hub",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Togetherall",
+    "connects to",
+    "Mantra's Student Care Hub"
+   ],
+   [
+    "Clinical counseling",
+    "connects to",
+    "Mantra's Student Care Hub"
+   ],
+   [
+    "211 Basic Needs Resource Hub",
+    "is part of",
+    "United Way 211"
+   ],
+   [
+    "United Way 211",
+    "provides",
+    "free and confidential health and human services information"
+   ],
+   [
+    "United Way 211",
+    "available on",
+    "211 (800.543.7709)"
+   ],
+   [
+    "United Way 211",
+    "available on",
+    "898211"
+   ],
+   [
+    "United Way 211",
+    "supports",
+    "Saint Paul campus"
+   ],
+   [
+    "United Way 211",
+    "supports",
+    "English"
+   ],
+   [
+    "United Way 211",
+    "supports",
+    "Spanish"
+   ],
+   [
+    "United Way 211",
+    "supports",
+    "Hmong"
+   ]
+  ]
+ },
+ "ae272f6c70d9ea15": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "211 website",
+    "place"
+   ],
+   [
+    "Basic Needs Resources",
+    "program"
+   ],
+   [
+    "Child care resources",
+    "program"
+   ],
+   [
+    "Community health resources",
+    "program"
+   ],
+   [
+    "food",
+    "need"
+   ],
+   [
+    "housing",
+    "need"
+   ],
+   [
+    "transportation",
+    "need"
+   ],
+   [
+    "childcare",
+    "need"
+   ],
+   [
+    "utilities",
+    "need"
+   ],
+   [
+    "emergency grants",
+    "need"
+   ],
+   [
+    "mental health",
+    "need"
+   ],
+   [
+    "dental",
+    "need"
+   ],
+   [
+    "health care",
+    "need"
+   ]
+  ],
+  "relations": [
+   [
+    "Basic Needs Resources",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Child care resources",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Community health resources",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Basic Needs Resources",
+    "connects to",
+    "211 website"
+   ],
+   [
+    "Basic Needs Resources",
+    "covers",
+    "food"
+   ],
+   [
+    "Basic Needs Resources",
+    "covers",
+    "housing"
+   ],
+   [
+    "Basic Needs Resources",
+    "covers",
+    "transportation"
+   ],
+   [
+    "Basic Needs Resources",
+    "covers",
+    "childcare"
+   ],
+   [
+    "Basic Needs Resources",
+    "covers",
+    "utilities"
+   ],
+   [
+    "Basic Needs Resources",
+    "covers",
+    "emergency grants"
+   ],
+   [
+    "Basic Needs Resources",
+    "covers",
+    "mental health"
+   ],
+   [
+    "Community health resources",
+    "covers",
+    "dental"
+   ],
+   [
+    "Community health resources",
+    "covers",
+    "health care"
+   ]
+  ]
+ },
+ "541daa3e10d56023": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "emergency grant resources",
+    "program"
+   ],
+   [
+    "food resources",
+    "program"
+   ],
+   [
+    "housing resources",
+    "program"
+   ],
+   [
+    "mental health and wellness resources",
+    "program"
+   ],
+   [
+    "transportation services",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "emergency grant resources",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "food resources",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "housing resources",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "mental health and wellness resources",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "transportation services",
+    "located in",
+    "Metro State University"
+   ]
+  ]
+ },
+ "a746158e920be639": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "African and African American Support Services",
+    "program"
+   ],
+   [
+    "Alumni Association",
+    "program"
+   ],
+   [
+    "utilities",
+    "resource"
+   ],
+   [
+    "technology",
+    "resource"
+   ],
+   [
+    "internet access",
+    "resource"
+   ],
+   [
+    "community",
+    "place"
+   ]
+  ],
+  "relations": [
+   [
+    "African and African American Support Services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Alumni Association",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "utilities",
+    "part of",
+    "Student support services"
+   ],
+   [
+    "technology",
+    "part of",
+    "Student support services"
+   ],
+   [
+    "internet access",
+    "part of",
+    "Student support services"
+   ],
+   [
+    "African and African American Support Services",
+    "connects to",
+    "community"
+   ],
+   [
+    "Alumni Association",
+    "connects to",
+    "community"
+   ]
+  ]
+ },
+ "dd2e7ea2417bb418": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "American Indian Student Services",
+    "program"
+   ],
+   [
+    "Asian American Student Services",
+    "program"
+   ],
+   [
+    "Latinx and Undocumented Student Support Services",
+    "program"
+   ],
+   [
+    "basic needs resources",
+    "program"
+   ],
+   [
+    "mental health",
+    "program"
+   ],
+   [
+    "childcare",
+    "program"
+   ],
+   [
+    "housing",
+    "program"
+   ],
+   [
+    "food",
+    "program"
+   ],
+   [
+    "transportation",
+    "program"
+   ],
+   [
+    "utilities",
+    "program"
+   ],
+   [
+    "community support programs",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "American Indian Student Services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Asian American Student Services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Latinx and Undocumented Student Support Services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "basic needs resources",
+    "part of",
+    "Student support services at Metro State University"
+   ],
+   [
+    "mental health",
+    "part of",
+    "Student support services at Metro State University"
+   ],
+   [
+    "childcare",
+    "part of",
+    "Student support services at Metro State University"
+   ],
+   [
+    "housing",
+    "part of",
+    "Student support services at Metro State University"
+   ],
+   [
+    "food",
+    "part of",
+    "Student support services at Metro State University"
+   ],
+   [
+    "transportation",
+    "part of",
+    "Student support services at Metro State University"
+   ],
+   [
+    "utilities",
+    "part of",
+    "Student support services at Metro State University"
+   ],
+   [
+    "community support programs",
+    "part of",
+    "Student support services at Metro State University"
+   ]
+  ]
+ },
+ "318cf38008aae6eb": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "The Landing",
+    "building"
+   ],
+   [
+    "LGBTQIA+ Student Services",
+    "program"
+   ],
+   [
+    "Veteran Services",
+    "program"
+   ],
+   [
+    "Women\u2019s Support Services",
+    "program"
+   ],
+   [
+    "Life on and off campus",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "The Landing",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "LGBTQIA+ Student Services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Veteran Services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Women\u2019s Support Services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Life on and off campus",
+    "located in",
+    "Metro State University"
+   ]
+  ]
+ },
+ "35d2575197ed1134": {
+  "entities": [
+   [
+    "Alcohol and Drug Abuse Prevention Program",
+    "program"
+   ],
+   [
+    "Career Center",
+    "program"
+   ],
+   [
+    "Collegiate Recovery Program",
+    "program"
+   ],
+   [
+    "Metro State University",
+    "place"
+   ]
+  ],
+  "relations": [
+   [
+    "Alcohol and Drug Abuse Prevention Program",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Career Center",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Collegiate Recovery Program",
+    "located in",
+    "Metro State University"
+   ]
+  ]
+ },
+ "173175f51eb8c57a": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "MetroCares 24/7 Support Line",
+    "phone"
+   ],
+   [
+    "Fitness Center",
+    "building"
+   ],
+   [
+    "Lactation support and resources",
+    "program"
+   ],
+   [
+    "Metro State food pantry",
+    "building"
+   ],
+   [
+    "student support services",
+    "program"
+   ],
+   [
+    "counseling services",
+    "program"
+   ],
+   [
+    "student",
+    "role"
+   ],
+   [
+    "staff",
+    "role"
+   ],
+   [
+    "faculty",
+    "role"
+   ]
+  ],
+  "relations": [
+   [
+    "Metro State University",
+    "located in",
+    "Metro State food pantry"
+   ],
+   [
+    "Metro State University",
+    "located in",
+    "Fitness Center"
+   ],
+   [
+    "Metro State University",
+    "located in",
+    "Lactation support and resources"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "student support services"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "counseling services"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Lactation support and resources"
+   ],
+   [
+    "Metro State University",
+    "offers",
+    "Metro State food pantry"
+   ],
+   [
+    "Metro State University",
+    "connects to",
+    "MetroCares 24/7 Support Line"
+   ],
+   [
+    "MetroCares 24/7 Support Line",
+    "is available for",
+    "student"
+   ],
+   [
+    "MetroCares 24/7 Support Line",
+    "is available for",
+    "staff"
+   ],
+   [
+    "MetroCares 24/7 Support Line",
+    "is available for",
+    "faculty"
+   ]
+  ]
+ },
+ "160f7716489bfce8": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Student Life and Leadership Development",
+    "program"
+   ],
+   [
+    "Student Parent Center",
+    "program"
+   ],
+   [
+    "Telehealth Services",
+    "program"
+   ],
+   [
+    "Bookstore",
+    "building"
+   ],
+   [
+    "Student support services",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "Student support services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Student Life and Leadership Development",
+    "is a part of",
+    "Student support services"
+   ],
+   [
+    "Student Parent Center",
+    "is a part of",
+    "Student support services"
+   ],
+   [
+    "Telehealth Services",
+    "is a part of",
+    "Student support services"
+   ],
+   [
+    "Bookstore",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Student support services",
+    "connects to",
+    "Student Parent Center"
+   ],
+   [
+    "Student support services",
+    "connects to",
+    "Telehealth Services"
+   ],
+   [
+    "Student support services",
+    "connects to",
+    "Bookstore"
+   ]
+  ]
+ },
+ "814ad9247ff2d433": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Student support services",
+    "program"
+   ],
+   [
+    "Financial aid",
+    "program"
+   ],
+   [
+    "Gateway",
+    "program"
+   ],
+   [
+    "ID cards",
+    "program"
+   ],
+   [
+    "International Student Services",
+    "program"
+   ]
+  ],
+  "relations": [
+   [
+    "Student support services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Financial aid",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "Gateway",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "ID cards",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "International Student Services",
+    "located in",
+    "Metro State University"
+   ]
+  ]
+ },
+ "a5513dacee1a7091": {
+  "entities": [
+   [
+    "Metro State University",
+    "place"
+   ],
+   [
+    "Student Support Services",
+    "program"
+   ],
+   [
+    "Judicial Affairs",
+    "program"
+   ],
+   [
+    "Security escorts",
+    "program"
+   ],
+   [
+    "Tech help",
+    "program"
+   ],
+   [
+    "TRIO Student Support Services",
+    "program"
+   ],
+   [
+    "basic needs resources",
+    "program"
+   ],
+   [
+    "mental health",
+    "program"
+   ],
+   [
+    "childcare",
+    "program"
+   ],
+   [
+    "housing",
+    "program"
+   ],
+   [
+    "food",
+    "program"
+   ],
+   [
+    "transportation",
+    "program"
+   ],
+   [
+    "utilities",
+    "program"
+   ],
+   [
+    "community support programs",
+    "program"
+   ],
+   [
+    "Student Code of Conduct",
+    "program"
+   ],
+   [
+    "on-campus WiFi",
+    "service"
+   ],
+   [
+    "computer lab locations",
+    "service"
+   ],
+   [
+    "student email accounts",
+    "service"
+   ],
+   [
+    "eServices",
+    "service"
+   ],
+   [
+    "D2L Brightspace",
+    "service"
+   ],
+   [
+    "first-generation",
+    "attribute"
+   ],
+   [
+    "low-income backgrounds",
+    "attribute"
+   ],
+   [
+    "disability",
+    "attribute"
+   ],
+   [
+    "undergraduate students",
+    "group"
+   ]
+  ],
+  "relations": [
+   [
+    "Student Support Services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "TRIO Student Support Services",
+    "located in",
+    "Metro State University"
+   ],
+   [
+    "TRIO Student Support Services",
+    "serves",
+    "undergraduate students"
+   ],
+   [
+    "TRIO Student Support Services",
+    "serves",
+    "first-generation"
+   ],
+   [
+    "TRIO Student Support Services",
+    "serves",
+    "low-income backgrounds"
+   ],
+   [
+    "TRIO Student Support Services",
+    "serves",
+    "disability"
+   ],
+   [
+    "Judicial Affairs",
+    "manages",
+    "Student Code of Conduct"
+   ],
+   [
+    "Tech help",
+    "covers",
+    "on-campus WiFi"
+   ],
+   [
+    "Tech help",
+    "covers",
+    "computer lab locations"
+   ],
+   [
+    "Tech help",
+    "covers",
+    "student email accounts"
+   ],
+   [
+    "Tech help",
+    "covers",
+    "eServices"
+   ],
+   [
+    "Tech help",
+    "covers",
+    "D2L Brightspace"
+   ]
+  ]
+ },
+ "55454174104a8168": {
+  "entities": [],
+  "relations": []
+ }
+}

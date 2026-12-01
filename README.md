@@ -27,11 +27,12 @@ RAG Works breaks RAG into seven stages, describes every RAG type by which stages
    - [Get a Groq key](#6b-get-a-free-groq-key)
    - [Run locally with Ollama](#6c-run-locally-with-ollama-no-key-no-limits)
    - [Troubleshooting](#6d-troubleshooting)
+   - [Visual retrieval extras](#6e-optional-visual-retrieval-colpali)
 7. [Workflows](#7-workflows)
 8. [Evaluation methodology](#8-evaluation-methodology)
 9. [Results](#9-results)
 10. [Project history: FP1 to FP10](#10-project-history-fp1-to-fp10)
-11. [Limitations and future work](#11-limitations-and-future-work)
+11. [Limitations](#11-limitations)
 12. [Repository structure](#12-repository-structure)
 13. [Configuration reference](#13-configuration-reference)
 14. [Acknowledgments and license](#14-acknowledgments-and-license)
@@ -47,7 +48,7 @@ The scope set at the start of the semester, and where each part lives:
 | Build a framework for understanding and implementing different types of RAG | RAG as seven stages with swappable switches. Every type is a combination of switches ([section 2](#2-the-framework)) |
 | Identify and organize RAG architectures and approaches | A catalog of 13 RAG types in five groups: indexing, retrieval, post-retrieval, generation control, architecture |
 | Describe and articulate each type's characteristics | Every type gets the same card: problem, how, cost, failure modes, when to use, status, measured result |
-| Develop one or more reference implementations | One app implements 10 of the 13 types from a single codebase. The remaining three are described as future work |
+| Develop one or more reference implementations | One app implements all 13 types from a single codebase, each one a combination of switches |
 | Demonstrate how the framework is used to understand, compare and build | The framework tab, retrieval trace, evals, compare view, and a five-step evaluation (`story.py`) that changes one stage at a time on the same questions |
 
 Metro State University is the first test corpus (a campus map PDF plus four metrostate.edu pages), not the point. Any folder of PDFs, images or text files works as a knowledge base.
@@ -87,9 +88,9 @@ flowchart LR
 | post-retrieval | Evidence-augmented RAG (label positions, spatial facts) | implemented | build evidence |
 | generation control | Corrective RAG (grade, re-query, abstain) | implemented | check + answer |
 | generation control | Self-verifying RAG (claim check + fix) | implemented | check + answer |
-| architecture | Visual document retrieval (ColPali) | described | chunk, describe, embed, retrieve |
-| architecture | GraphRAG | described | chunk, retrieve |
-| architecture | Agentic RAG | described | retrieve, evidence, answer |
+| architecture | Visual document retrieval (ColPali) | implemented | embed, retrieve |
+| architecture | GraphRAG (local search) | implemented | chunk, retrieve, evidence |
+| architecture | Agentic RAG | implemented | retrieve, evidence, answer |
 
 Every card, with problem, how, cost, failure modes and when to use it, is in **[docs/framework.md](docs/framework.md)** and in the app's **framework** tab. Both come from one file, `rag/framework.py`.
 
@@ -106,6 +107,9 @@ Pick a value for each stage and you have built a RAG type. The app's framework t
 | **Chat with citations** | answers with numbered `[n]` citations, a "why" line, and the image crops that support the answer |
 | **Retrieval trace** | every candidate's vector rank, BM25 rank, fused rank, how far the reranker moved it, its score, and whether it was sent to the model |
 | **Time breakdown** | every answer shows our code's time per stage next to the model API's time |
+| **GraphRAG** | an entity graph built from the documents (text-model extraction plus map labels with direction edges). Questions find their entities, walk one hop, and get the linked chunks plus the relations |
+| **Agentic RAG** | the model plans up to 3 steps: search again with its own query, ask for a map direction, or answer. Every step is listed under the answer |
+| **Visual retrieval** | the map crops are searched as images with a ColPali-style model (optional install) and fused with hybrid search |
 | **Self-check** | confidence score, the list of claims checked (✓ / ✗), and the answer before it was corrected |
 | **Framework tab** | the pipeline, the catalog of RAG types, measured before and after results per type, and the FP6 to FP10 chart |
 | **Evals** | run the gold questions with one click: retrieval and answer scored separately, per-question diagnosis, editable grades |
@@ -128,6 +132,7 @@ Pick a value for each stage and you have built a RAG type. The app's framework t
 | PDF parsing | **PyMuPDF** 2.1 | page rendering, text blocks with fonts and positions, table finder, drawings for figure detection |
 | Embeddings | **fastembed** 0.9 with `BAAI/bge-base-en-v1.5` | runs on CPU, 512-token input. Also `all-MiniLM-L6-v2` (baseline) and `gemini-embedding-001` |
 | Keyword search | **rank-bm25** | BM25 scoring for exact terms |
+| Visual retriever (optional) | **colpali-engine** with `vidore/colSmol-256M` | ColPali-style late interaction on image crops. Small enough for CPU, faster on a GPU. Torch is a separate install (`requirements-visual.txt`) |
 | Reranker | fastembed cross-encoder `Xenova/ms-marco-MiniLM-L-6-v2` | local, about 250 ms for 10 candidates on CPU |
 | LLMs | **Gemini** (`gemini-3.8-flash`), **Groq** (`qwen/qwen3.8-27b` vision, `openai/gpt-oss-20b` text), **Ollama** (`qwen3-vl:8b-instruct`) | all through one OpenAI-compatible client (`openai` 3.49, `groq` 1.7) |
 | Charts | Altair, pandas | eval and compare charts |
@@ -189,6 +194,9 @@ flowchart TB
 | `rag/retrieve.py` | vector, BM25, hybrid (reciprocal rank fusion, k=60), cross-encoder and model rerankers |
 | `rag/answer.py` | retrieve, pick evidence within the provider's image and token budget, grade, answer, verify, cite |
 | `rag/spatial.py` | finds the places a question names and computes directions between them from label positions |
+| `rag/graph.py` | GraphRAG: builds the entity graph (cached extraction per chunk), finds a question's entities, ranks chunks by graph links, writes graph facts |
+| `rag/agent.py` | Agentic RAG: the plan-act loop with search, spatial and answer tools |
+| `rag/visual.py` | visual document retrieval: ColPali-family model, image index of the crops, late-interaction scoring |
 | `rag/check.py` | evidence grader, claim verifier, confidence score |
 | `rag/evals.py` | gold questions to recall@k, MRR, retrieval pass, judge grade, key facts, diagnosis, summaries |
 | `rag/testbed.py` | gold question editing and AI drafting |
@@ -290,24 +298,24 @@ Open a new terminal afterwards. If `ollama` is "not recognized", add it to your 
 ```
 then close and reopen the terminal.
 
-**2. Pull the model.** Use the **ct** version. The default `qwen3-vl:8b` "thinks" out loud first, which is slower and eats the answer's token budget.
+**2. Pull the model.** Use the **instruct** version. The default `qwen3-vl:8b` "thinks" out loud first, which is slower and eats the answer's token budget.
 ```
-ollama pull qwen3-vl:8b-ct
+ollama pull qwen3-vl:8b-instruct
 ```
 
 **3. Give it a bigger context.** Ollama defaults to a 4096-token context, and our requests with images need about 5,000. Bake a bigger context into a copy of the model (it shares the same files, no extra disk):
 ```
-"FROM qwen3-vl:8b-ct`nPARAMETER num_ctx 12288" | Out-File -Encoding ascii Modelfile
+"FROM qwen3-vl:8b-instruct`nPARAMETER num_ctx 12288" | Out-File -Encoding ascii Modelfile
 ollama create rag-vl -f Modelfile
 ```
-(Mac / Linux: `printf 'FROM qwen3-vl:8b-ct\nPARAMETER num_ctx 12288\n' > Modelfile`)
+(Mac / Linux: `printf 'FROM qwen3-vl:8b-instruct\nPARAMETER num_ctx 12288\n' > Modelfile`)
 
 **4. Check it runs on the GPU.**
 ```
 ollama run rag-vl "hi"
 ollama ps
 ```
-`PROCESSOR` should say `100% GPU` and `CONTEXT` should say `12288`. A CPU/GPU split means the model doesn't fit: use `qwen3-vl:4b-ct` instead.
+`PROCESSOR` should say `100% GPU` and `CONTEXT` should say `12288`. A CPU/GPU split means the model doesn't fit: use `qwen3-vl:4b-instruct` instead.
 
 **5. Point RAG Works at it.** In `.env`:
 ```
@@ -345,6 +353,25 @@ An 8B local model is much weaker than the cloud models. That is useful for the e
 | index shows "stale, rebuild" | documents or chunking code changed since the build | **rebuild index** in the documents panel |
 | `story.py` stops at "api check" | the model API isn't answering | read the message it prints. It explains the common causes |
 | GitHub shows broken images in this README | screenshots not added | save them to `docs/img/` |
+| `visual retrieval needs the extras` | torch / colpali-engine not installed | section 6e |
+| the first GraphRAG question takes a few minutes | the entity graph is built on first use (one model call per text chunk) | build it ahead of time: `python cli.py graph metrostate layout --contextual --provider ollama` |
+
+### 6e. Optional: visual retrieval (ColPali)
+
+Only the Visual document retrieval type needs this. It installs PyTorch, which is large (2-3 GB with CUDA).
+
+With an NVIDIA GPU, install the CUDA build of torch first, then the extras:
+```
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements-visual.txt
+```
+Without a GPU, just `pip install -r requirements-visual.txt` (CPU works, the default model is small).
+
+Then build the image index once and pick **visual** in the retrieval dropdown:
+```
+python cli.py visual metrostate layout --contextual
+```
+The default model is `vidore/colSmol-256M` (about 1 GB of VRAM, also fine on CPU). For a stronger retriever set `VISUAL_MODEL=vidore/colqwen2.5-v0.2` in `.env` (about 6 GB of VRAM). It shares the GPU with Ollama, so close other GPU apps.
 
 ---
 
@@ -387,6 +414,14 @@ Knowledge bases are plain folders: `corpus/<name>/docs/`, `corpus/<name>/gold.js
 3. Hand-check grades: change a grade, tick **checked**, **save grades**. The run then reports how often the judge agrees with you.
 4. **compare** tab: every run in one table, and bar charts for up to four.
 
+### Compare every RAG type head to head
+
+```
+python story.py --all-types --provider ollama
+```
+
+Runs each implemented type from the catalog as its own setup (the config on its card) on the same 14 questions, then prints one table: retrieval, recall, MRR, answer, grounded, key facts, hallucinations, model calls, our code's time and seconds per question. The table also appears at the bottom of the framework tab, and each card shows its own row. Visual retrieval is skipped with a message if the extras aren't installed.
+
 ### Reproduce the results
 
 ```
@@ -405,6 +440,9 @@ python cli.py ask metrostate layout "Where is the parking ramp relative to the S
 python cli.py eval metrostate layout --contextual --retriever hybrid --reranker cross --check auto --spatial --split dev
 python cli.py ladder metrostate fp8 --index layout.bge.structured.ctx
 python cli.py bench metrostate layout --contextual --retriever hybrid --reranker cross
+python cli.py graph metrostate layout --contextual --provider ollama        build the GraphRAG entity graph
+python cli.py visual metrostate layout --contextual                         build the image index (needs requirements-visual.txt)
+python cli.py ask metrostate layout "How would you get from the Student Center to the Library?" --contextual --retriever graph --agent
 ```
 
 ---
@@ -502,28 +540,23 @@ Full write-up: [docs/fp10.md](docs/fp10.md). Earlier checkpoints: [docs/fp6.md](
 | 8 | BM25, hybrid with reciprocal rank fusion, cross-encoder and model reranking, rank movement in the trace | hybrid fixed the exact-term question |
 | 9 | label positions from the PDF, self-check modes (grade, verify, full, auto), confidence, hallucination and false not-found metrics, speed work (250 → 60 ms per click), API error handling | zero hallucinations. Groq's daily limit left runs incomplete |
 | 10 | Ollama provider, five evidence fixes, spatial facts, the framework tab and catalog, setup scripts, bring-your-own-key, complete FP6-FP10 run | answers recovered to 0.64, grounding to 0.93. The remaining failures are the model's reasoning |
+| 11 | the last three catalog types: GraphRAG (entity graph, local search), Agentic RAG (plan-act loop with tools), visual document retrieval (ColPali-style). Head-to-head run of all 13 types (`story.py --all-types`) | every type in the framework is implemented and measured on the same questions |
 
 FP2-FP5 scripts are kept as they were in `legacy/`.
 
 ---
 
-## 11. Limitations and future work
+## 11. Limitations
 
-**Limitations**
-- 14 gold questions on one map and four web pages. The FP10 evidence fixes were found by studying this map, so a wider test set is needed to show they generalize.
-- Answer grades come from an LLM judge. On local runs it's the same model that answered.
-- Label positions and spatial facts need a PDF text layer. Scanned maps fall back to image descriptions.
+These are findings from the evaluation, not missing features.
+
+- 14 gold questions on one map and four web pages. The FP10 evidence fixes were found by studying this map, so a wider document set would be needed to show they generalize.
+- Answer grades come from an LLM judge. On local runs it is the same model that answered, so grades were spot-checked by hand (the `checked` column in the evals tab).
+- Label positions and spatial facts need a PDF text layer. Scanned maps fall back to image descriptions or visual retrieval.
 - Near-duplicate facts still trip retrieval ("Fall 2026 registration begins" vs "Fall 2026 OPEN (visiting students) registration begins").
+- GraphRAG uses local search only. Community summaries pay off on corpora far larger than this one.
+- An 8B local model can contradict a fact it was handed; its own verifier shares the blind spot. Self-checking needs a checker at least as strong as the answerer.
 - Free tiers change their models and limits often.
-
-**Future work**
-- the 10-PDF test bed and a held-out test-split run
-- visual document retrieval (ColPali, e.g. `byaldi`), compared against description-based retrieval
-- a stronger, separate judge model and more hand-checked grades
-- RAGAS-style metrics alongside our own
-- layout parsing with Docling or Marker for harder documents
-- GraphRAG and agentic RAG as implemented types
-- a hosted demo with saved answers for visitors without a key
 
 ---
 
@@ -579,6 +612,8 @@ All settings live in `.env` (copy `.env.example`). `.env` is gitignored, never c
 | `RECORD_CHUNK` | `500` | chunk size for date lists (calendars) |
 | `CHUNK_SIZE` / `CHUNK_OVERLAP` | `1000` / `200` | fixed text chunks |
 | `RENDER_PX` / `SEND_PX` | `3000` / `1600` | page render size, image size sent to the model |
+| `AGENT_STEPS` | `3` | most tool calls the agentic type may make per question |
+| `VISUAL_MODEL` | `vidore/colSmol-256M` | ColPali-family model for visual retrieval (`vidore/colqwen2.5-v0.2` is stronger) |
 | `RAG_PUBLIC` | | set to `1` when hosting for others: hides the paste-your-key box |
 
 ---

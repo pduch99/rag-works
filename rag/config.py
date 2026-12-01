@@ -47,6 +47,8 @@ RETRIEVERS = {
     "vector": "embedding similarity only (fp2-fp7)",
     "bm25": "keyword match only (exact terms, codes, names)",
     "hybrid": "vector + bm25 fused with reciprocal rank fusion (fp8)",
+    "graph": "hybrid + an entity graph: find the entities the question names, walk one hop, fuse the linked chunks in (graphrag, fp11)",
+    "visual": "hybrid + the image crops searched as images with a colpali-style model, no text description in between (fp11)",
 }
 RERANKERS = {
     "none": "keep the retriever's order",

@@ -9,6 +9,7 @@ from .index import box_of
 from .llm import chat
 from .retrieve import search
 from .spatial import facts as spatial_facts
+from .agent import gather as agent_gather
 from .timing import Timing
 
 PROMPT = """Answer the question using ONLY the numbered evidence below.
@@ -30,7 +31,7 @@ WHY: <one or two sentences on which evidence shows it>
 Question: {question}"""
 
 DEFAULTS = {"retriever": "vector", "reranker": "none", "k": 8, "pool": 20, "max_images": 2, "max_text": 2, "with_page": False,
-            "labels": True, "check": "none", "spatial": False}
+            "labels": True, "check": "none", "spatial": False, "agent": False}
 ABSTAIN = "I couldn't find this in the documents."
 
 
@@ -118,10 +119,23 @@ def ask(kb, key, question, provider, q=None):
     q = {**DEFAULTS, **(q or {})}
     tm = Timing()
     calls = 0
-    chk = {"mode": q["check"], "grade": None, "claims": None, "corrected": False, "original": None, "abstained": False, "retried": False}
+    chk = {"mode": q["check"], "grade": None, "claims": None, "corrected": False, "original": None, "abstained": False, "retried": False,
+           "agent": None}
+    found_facts = []
 
     def retrieve_and_select(query, pool):
-        hits = search(kb, key, query, q["retriever"], q["reranker"], q["k"], pool, provider, tm)
+        nonlocal calls
+        find = lambda qq: search(kb, key, qq, q["retriever"], q["reranker"], q["k"], pool, provider, tm)
+        if q.get("agent"):   # agentic: the model decides the next searches / tool calls
+            hits, steps, f, n = agent_gather(kb, key, query, provider, q, tm, find)
+            calls += n
+            chk["agent"] = steps
+            if f:
+                found_facts.append(f)
+            for r, h in enumerate(hits, start=1):
+                h["rank"] = r
+        else:
+            hits = find(query)
         with tm.stage("labels + select"):
             for h in hits:
                 h["labels_txt"] = labels_for(kb, h) if q["labels"] else ""
@@ -155,10 +169,17 @@ def ask(kb, key, question, provider, q=None):
         else:
             chk["abstained"] = True
     number(hits, sent)
-    spatial = ""
+    # computed facts the model gets next to the evidence: directions (spatial), relations (graph), agent tool results
+    extra = []
     if q.get("spatial") and not chk["abstained"] and any(h["kind"] == "visual" for h in sent):
         with tm.stage("spatial facts"):
-            spatial = spatial_facts(kb, question, sent)
+            extra.append(spatial_facts(kb, question, sent))
+    if q["retriever"] == "graph" and not chk["abstained"]:
+        from .graph import facts as graph_facts
+        with tm.stage("graph facts"):
+            extra.append(graph_facts(kb, key, question))
+    seen_lines = set()   # the agent's spatial tool and the spatial switch can produce the same lines
+    spatial = "\n".join(l for l in "\n".join(x for x in extra + found_facts if x).splitlines() if not (l in seen_lines or seen_lines.add(l)))
     if chk["abstained"] or not sent:
         chk["abstained"] = True
         closest = ", ".join(label(h) for h in sent[:3]) or "nothing relevant was retrieved"

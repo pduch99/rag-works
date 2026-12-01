@@ -9,7 +9,7 @@ RAG as seven stages. Every RAG type changes one or more of them. Each type is de
 | 1 | chunk | how documents become pieces: fixed text, pages, image regions, headings and tables, real figure boxes | `chunker` |
 | 2 | describe images | turn each image crop into searchable text: free prose, or every label plus where it sits | `style` |
 | 3 | embed | text to vectors. which model, and whether each chunk gets a line of page context first | `embedder`, `contextual` |
-| 4 | retrieve | find candidates: by meaning (vector), by exact words (bm25), or both fused | `retriever` |
+| 4 | retrieve | find candidates: by meaning (vector), exact words (bm25), both fused, plus an entity graph or the images themselves. or let an agent search several times | `retriever`, `agent` |
 | 5 | rerank | reorder the candidates with a model that reads question and chunk together | `reranker` |
 | 6 | build evidence | pick what the model sees and add facts code can work out: label positions, directions | `labels`, `spatial` |
 | 7 | check + answer | answer with citations, optionally grade the evidence first and verify the claims after | `check` |
@@ -137,30 +137,30 @@ RAG as seven stages. Every RAG type changes one or more of them. Each type is de
 
 ### Visual document retrieval (ColPali)
 
-- **status:** described (future work (byaldi / colpali-engine))
-- **stages:** ingest, describe, embed, retrieve
+- **status:** implemented (fp11)
+- **stages:** embed, retrieve
 - **problem it solves:** describing images in text loses detail before search even starts
-- **how it works:** embed page images directly with a vision-language retriever (many vectors per page), search pages by image, no text extraction
-- **cost:** needs a gpu to index, bigger index (many vectors per page)
-- **how it fails:** returns whole pages, not exact regions. weaker on exact codes and numbers
-- **use it when:** scanned or image-heavy corpora with no usable text layer
+- **how it works:** a vision-language retriever embeds each image crop as many patch vectors. the question is matched against them with late interaction (maxsim) and fused with hybrid search
+- **cost:** a ~256m model on gpu or cpu, a one-time image index, no model calls per question. needs torch (requirements-visual.txt)
+- **how it fails:** finds the right picture but adds no words: the answer model still has to read the map. weaker on exact codes and numbers
+- **use it when:** scanned or image-heavy documents with little or no text layer, slides, charts, forms
 
 ### GraphRAG
 
-- **status:** described (future work)
-- **stages:** ingest, retrieve
-- **problem it solves:** questions about relationships across many documents ('which offices connect to...')
-- **how it works:** a model extracts entities and relations into a graph, questions are answered by walking the graph and community summaries
-- **cost:** many model calls to build the graph, slow to update
-- **how it fails:** extraction errors become graph errors, overkill for single-fact lookups
-- **use it when:** large connected corpora: org charts, case files, research literature
+- **status:** implemented (fp11)
+- **stages:** ingest, retrieve, evidence
+- **problem it solves:** facts spread over several chunks, or questions about how things relate
+- **how it works:** at build time a model pulls entities and relations out of every text chunk, and map labels become nodes with direction edges. a question's named entities are found, one hop is walked, the linked chunks are fused into the search and the relations go to the model as facts (local search)
+- **cost:** 1 text-model call per text chunk to build (cached), then about 1 ms per question and no extra calls
+- **how it fails:** extraction mistakes become graph mistakes, entity names have to match the question's words. community summaries are left out: they pay off on corpora far bigger than this one
+- **use it when:** connected corpora: policies that reference each other, org charts, case files, campuses
 
 ### Agentic RAG
 
-- **status:** described (future work. corrective rag's retry is a one-step version)
+- **status:** implemented (fp11)
 - **stages:** retrieve, evidence, generate
-- **problem it solves:** one search isn't enough for multi-step questions
-- **how it works:** a model plans, picks tools (search, calculator, the spatial helper), searches several times and decides when it has enough
-- **cost:** many calls per question, latency is unpredictable
-- **how it fails:** loops, wanders off, hard to evaluate because every run takes a different path
-- **use it when:** multi-hop questions, when tools exist and latency doesn't matter much
+- **problem it solves:** one search isn't enough for multi-step questions (a route, two facts from two places)
+- **how it works:** after the first search the model reads short notes on what came back and picks a tool: search again with its own query, get the direction between two map places, or answer. up to 3 steps, all in the trace
+- **cost:** 1-3 extra text-model calls per question, latency varies with the path it takes
+- **how it fails:** a small model can search for the wrong thing or stop too early, and every run can take a different path
+- **use it when:** multi-hop questions where the first search can't know what the second needs

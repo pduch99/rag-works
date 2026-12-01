@@ -5,6 +5,7 @@
 #   python story.py --provider ollama    same thing on your own gpu, no limits
 #   python story.py --kb testbed --split dev
 #   python story.py --skip-evals         just the demo questions + timing (~2 min)
+#   python story.py --all-types --provider ollama   every rag type in the catalog, head to head on the same questions (~40 min)
 # runs land in runs/<kb>/ so the app's evals + compare views show them too
 import argparse
 import os
@@ -51,6 +52,7 @@ p.add_argument("--split", default="all", choices=["all", "dev", "test"])
 p.add_argument("--provider", default=DEFAULT_PROVIDER, choices=list(PROVIDERS))
 p.add_argument("--skip-evals", action="store_true")
 p.add_argument("--out", default="story_report.txt")
+p.add_argument("--all-types", action="store_true", help="run every implemented rag type in the framework catalog on the same questions")
 a = p.parse_args()
 
 lines, errors = [], []
@@ -121,6 +123,47 @@ if bad:
     open(a.out, "w", encoding="utf-8").write("\n".join(lines))
     print(f"\nwrote {a.out}")
     sys.exit(1)
+
+# head to head: every implemented type in the catalog as its own setup, same questions, same model, same judge
+if a.all_types:
+    from rag import framework
+    rows = []
+    for t in [t for t in framework.CATALOG if t["config"]]:
+        c = t["config"]
+        key = ix_key(c["chunker"], c["embedder"], c["style"], c["contextual"])
+        q = {"retriever": c["retriever"], "reranker": c["reranker"], "labels": c["labels"], "spatial": c["spatial"], "check": c["check"],
+             "agent": c.get("agent", False)}
+        out(f"\n=== {t['name']} · {key} · {q}")
+        if c["retriever"] == "visual":
+            try:
+                import colpali_engine  # noqa: F401
+            except ImportError:
+                out("SKIPPED: visual retrieval needs pip install -r requirements-visual.txt")
+                continue
+        try:
+            ensure(key)
+            t0 = time.time()
+            r = evals.run(a.kb, key, a.provider, q, True, None, a.split, note=f"types: {t['id']}", progress=lambda i, n, qq: print(f"  [{i}/{n}] {qq}"))
+            out(f"saved runs/{a.kb}/{r['file']} · took {time.time() - t0:.0f}s")
+            for i in r["items"]:
+                if i.get("error"):
+                    errors.append(f"{t['id']} {i['id']}: {i['error']}")
+                out(f"  {i['id']:9} {(i.get('diagnosis') or i.get('error', ''))[:40]:40} {(i.get('answer') or '')[:110]}")
+            rows.append((t, r["summary"]))
+        except Exception as e:
+            out(f"TYPE FAILED: {type(e).__name__}: {e}")
+            errors.append(f"{t['id']}: {traceback.format_exc()}")
+    out("\n=== HEAD TO HEAD (each row is one rag type from the catalog)")
+    cols = [("retr", "retrieval_pass"), ("r@5", "recall@5"), ("mrr", "mrr"), ("answer", "answer_score"), ("grounded", "grounded"),
+            ("keyfacts", "key_facts"), ("halluc", "hallucinated"), ("calls/q", "llm_calls"), ("code ms", "program_ms"), ("sec/q", "avg_seconds")]
+    out(f"{'type':36}" + "".join(f"{c:>9}" for c, _ in cols))
+    for t, s in rows:
+        out(f"{t['name'][:36]:36}" + "".join(f"{fmt(s.get(k)):>9}" for _, k in cols))
+    out("\n=== ERRORS")
+    out("\n".join(errors) if errors else "none")
+    open(a.out, "w", encoding="utf-8").write("\n".join(lines))
+    print(f"\nwrote {a.out}")
+    sys.exit(0)
 
 # 1. the eval ladder
 results = []

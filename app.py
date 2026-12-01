@@ -148,7 +148,7 @@ t1.markdown('<div class="rw-brand"><div class="rw-mark">RAG<span>_</span>Works</
 kb = t2.selectbox("knowledge base", kb_list, format_func=lambda k: kbs.info(k).get("name", k))
 # switches live in session state so the framework view's "try it" can flip them. defaults = the fp10 setup
 WIDGET_DEFAULTS = {"w_chunker": "layout", "w_retriever": "hybrid", "w_reranker": "cross", "w_check": "auto", "w_embedder": DEFAULT_EMBEDDER,
-                   "w_style": "structured", "w_ctx": True, "w_labels": True, "w_spatial": True}
+                   "w_style": "structured", "w_ctx": True, "w_labels": True, "w_spatial": True, "w_agent": False}
 for wk, wv in WIDGET_DEFAULTS.items():
     st.session_state.setdefault(wk, wv)
 chunker = t3.selectbox("chunking", list(CHUNKERS), key="w_chunker", format_func=lambda s: CHUNKERS[s]["label"])
@@ -188,6 +188,7 @@ with t7.popover("settings", width="stretch"):
         with_page = st.toggle("also send the whole page (orientation)", value=False, help="full page next to the crops. uses one image slot")
         use_labels = st.toggle("label positions from the pdf", key="w_labels", help="exact x,y of every text label on the page, legend skipped (fp9)")
         use_spatial = st.toggle("spatial facts", key="w_spatial", help="code works out directions between the places the question names, from the label positions (fp10)")
+        use_agent = st.toggle("agentic (model plans extra searches)", key="w_agent", help="after the first search the model can search again, ask for a map direction, or answer. up to 3 steps (fp11)")
         md('<div class="rw-eyebrow" style="margin-top:10px">evals</div>')
         use_judge = st.toggle("auto-grade with the llm judge", value=True)
         split = st.radio("gold split", ["dev", "test", "all"], horizontal=True, help="tune on dev, report test once at the end")
@@ -196,7 +197,7 @@ with t7.popover("settings", width="stretch"):
 key = ix_key(chunker, embedder, style, contextual)
 k = st.session_state.get("topk", 8)
 qcfg = {"retriever": retriever, "reranker": reranker, "k": k, "pool": pool, "max_images": max_images, "max_text": max_text, "with_page": with_page,
-        "labels": use_labels, "check": check_mode, "spatial": use_spatial}
+        "labels": use_labels, "check": check_mode, "spatial": use_spatial, "agent": use_agent}
 stat = index.status(kb, key)
 docs = kbs.docs(kb)
 
@@ -273,14 +274,20 @@ with left, st.container(key="pane_docs", height=640):
            + (" · docs changed, rebuild" if warn else "") + "</div>")
     else:
         md(f'<div class="rw-idx warn">no <b>{key}</b> index yet. build it to chat</div>')
+    if st.session_state.get("build_err"):
+        st.error(st.session_state["build_err"])
     if st.button("build index" if not stat else "rebuild index", type="primary" if not stat else "secondary", width="stretch"):
+        st.session_state.pop("build_err", None)
         with st.status(f"building {key}", expanded=True) as box:
+            # describe calls run in worker threads, which can't write to the page. print goes to the terminal instead
             try:
-                index.build(kb, chunker, provider, embedder, style, contextual, log=box.write)
+                index.build(kb, chunker, provider, embedder, style, contextual, log=lambda m: print("  " + m, flush=True))
                 box.update(label="index built", state="complete")
             except Exception as e:
                 box.update(label="build failed", state="error")
-                st.error(f"{type(e).__name__}: {e}")
+                print(f"build failed: {type(e).__name__}: {e}", flush=True)
+                # keep the error after the rerun, it used to flash and vanish
+                st.session_state["build_err"] = f"build {key} failed: {type(e).__name__}: {e}"
         st.rerun()
 
 def check_line(chk):
@@ -360,6 +367,13 @@ with mid, st.container(key="pane_chat", height=640):
                 md(f'<div class="rw-msg{" abstain" if chk.get("abstained") else ""}"><div class="rw-answer">{cite_marks(r["answer"])}</div>'
                    + (f'<div class="rw-why">{cite_marks(r["why"])}</div>' if r["why"] else "")
                    + (f'<div class="rw-cites">{cites}</div>' if cites else "") + check_line(chk) + "</div>")
+                if chk.get("agent"):
+                    with st.expander(f"agent · {len(chk['agent'])} steps"):
+                        md("".join(f'<div class="rw-claim ok"><b>{i}.</b> {esc(s["tool"])} <span>{esc(s["args"])} → {s["found"]}'
+                                   f'{" new" if s["tool"] == "search" else ""}</span></div>' for i, s in enumerate(chk["agent"], 1)))
+                if r.get("spatial"):
+                    with st.expander("facts computed for the model (spatial, graph, agent tools)"):
+                        st.code(r["spatial"], language=None, wrap_lines=True)
                 claims = chk.get("claims") or []
                 if claims or chk.get("corrected"):
                     with st.expander(f"self-check · {sum(c['supported'] for c in claims)}/{len(claims)} claims backed by evidence"
@@ -394,7 +408,9 @@ def hit_cards(hits):
         sent = f' · <span class="s">sent as [{h.get("n")}]</span>' if h.get("sent") else ""
         ranks = []
         if h.get("vec_rank") or h.get("bm25_rank"):
-            ranks.append(f'vec #{h.get("vec_rank") or "–"} · bm25 #{h.get("bm25_rank") or "–"}')
+            ranks.append(f'vec #{h.get("vec_rank") or "–"} · bm25 #{h.get("bm25_rank") or "–"}'
+                         + (f' · graph #{h.get("graph_rank") or "–"}' if "graph_rank" in h else "")
+                         + (f' · image #{h.get("visual_rank") or "–"}' if "visual_rank" in h else ""))
         mv = h.get("moved") or 0
         if mv:
             ranks.append(f'<span class="mv {"up" if mv > 0 else "down"}">rerank {"↑" if mv > 0 else "↓"}{abs(mv)}</span>')
@@ -499,6 +515,7 @@ def try_cfg(c):
     for k, wk in (("chunker", "w_chunker"), ("embedder", "w_embedder"), ("style", "w_style"), ("contextual", "w_ctx"), ("retriever", "w_retriever"),
                   ("reranker", "w_reranker"), ("labels", "w_labels"), ("spatial", "w_spatial"), ("check", "w_check")):
         st.session_state[wk] = c[k]
+    st.session_state["w_agent"] = c.get("agent", False)
 
 
 def delta(a, b, key2, name):
@@ -513,10 +530,10 @@ def delta(a, b, key2, name):
 if view == "framework":
     md(FW_CSS)
     cur = {"chunker": chunker, "embedder": embedder, "style": style, "contextual": contextual, "retriever": retriever, "reranker": reranker,
-           "labels": use_labels, "spatial": use_spatial, "check": check_mode}
+           "labels": use_labels, "spatial": use_spatial, "check": check_mode, "agent": use_agent}
     vals = {"chunker": CHUNKERS[chunker]["label"], "style": style, "embedder": embedder, "contextual": "+ page context" if contextual else "no context",
             "retriever": retriever, "reranker": reranker, "labels": "label positions" if use_labels else "no labels",
-            "spatial": "spatial facts" if use_spatial else "", "check": f"check {check_mode} · {provider}"}
+            "spatial": "spatial facts" if use_spatial else "", "check": f"check {check_mode} · {provider}", "agent": "agentic, up to 3 steps" if use_agent else ""}
     active = framework.classify(cur)
     md('<div class="rw-eyebrow">the framework · rag is seven stages, every rag type changes one or more of them · your setup up top is shown in teal</div>')
     md('<div class="fw-pipe">' + "".join(
@@ -527,6 +544,7 @@ if view == "framework":
        + '<div class="rw-meta">change any switch up top (or in settings) and this updates. that is how you build one</div>')
     runs_all = [evals.load(kb, r) for r in evals.list_runs(kb)]
     steps = framework.story_runs(runs_all, provider)
+    trs_types = framework.type_runs(runs_all, provider)
     # catalog
     md('<div class="rw-eyebrow" style="margin-top:16px">catalog · every type described with the same fields'
        + (f' · measured numbers from story.py runs on {esc(provider)}' if steps else f' · run python story.py --provider {esc(provider)} to fill in measured numbers') + "</div>")
@@ -537,8 +555,13 @@ if view == "framework":
         with cols[i % 2]:
             m = framework.measured(t, steps)
             mline = ""
+            tr = trs_types.get(t["id"])
+            if tr:
+                s2 = tr["summary"]
+                mline += (f'<div class="fw-m">head to head: retrieval {pct(s2.get("retrieval_pass"))} · answer {pct(s2.get("answer_score"))} · '
+                          f'grounded {pct(s2.get("grounded"))} · {pct(s2.get("llm_calls"))} calls/q</div>')
             if m:
-                mline = (f'<div class="fw-m">measured ({esc(t["measured"][0])} → {esc(t["measured"][1])}): '
+                mline += (f'<div class="fw-m">measured ({esc(t["measured"][0])} → {esc(t["measured"][1])}): '
                          + " · ".join(x for x in (delta(m[0], m[1], "retrieval_pass", "retrieval"), delta(m[0], m[1], "answer_score", "answer"),
                                                   delta(m[0], m[1], "grounded", "grounded")) if x) + "</div>")
             stat_cls = "st" if t["status"] == "implemented" else "st desc"
@@ -577,6 +600,20 @@ if view == "framework":
             md(f'<table class="rw-tbl"><tr><th>step</th><th>stage changed</th><th>answer</th><th>halluc.</th></tr>{trs}</table>')
             md('<div class="rw-note">each step changes one stage. retrieval going up while answers go down (fp7) is what sent the next steps '
                'after the evidence instead of the search. numbers come from the llm judge, spot-check before quoting</div>')
+    # every type head to head (python story.py --all-types)
+    if trs_types:
+        md(f'<div class="rw-eyebrow" style="margin-top:16px">head to head · every rag type as its own setup on the same {len(gold_all)} questions · {esc(provider)}</div>')
+        hrows = [(t, trs_types[t["id"]]["summary"]) for t in framework.CATALOG if t["id"] in trs_types]
+        best = max(s2.get("answer_score") or 0 for _, s2 in hrows)
+        trs = "".join(f'<tr class="{"best" if (s2.get("answer_score") or 0) == best else ""}"><td>{esc(t["name"])}</td><td>{esc(t["group"])}</td>'
+                      + "".join(f'<td>{pct(s2.get(k3))}</td>' for k3 in ("retrieval_pass", "answer_score", "grounded", "key_facts", "llm_calls"))
+                      + f'<td>{s2.get("hallucinated", 0)}</td><td>{s2.get("avg_seconds", 0):.1f}</td></tr>' for t, s2 in hrows)
+        md('<table class="rw-tbl"><tr><th>type</th><th>group</th><th>retr</th><th>answer</th><th>grounded</th><th>key facts</th><th>calls/q</th>'
+           f'<th>halluc.</th><th>sec/q</th></tr>{trs}</table>')
+        md('<div class="rw-note">each row is a full setup from the catalog card, not one stage changed, so read it as "which recipe works best here", '
+           'and use the step chart above for the effect of single changes</div>')
+    elif steps:
+        md(f'<div class="rw-meta" style="margin-top:12px">python story.py --all-types --provider {esc(provider)} adds a head-to-head table of every rag type here</div>')
 
 if view == "evals":
     run_list = evals.list_runs(kb)
